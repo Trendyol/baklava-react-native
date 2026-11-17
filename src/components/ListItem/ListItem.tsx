@@ -233,8 +233,7 @@ const ListItem = ({
         flexWrap="wrap"
         alignItems="center"
         gap="2xs"
-        testID={`${testID}-badges`}
-        accessibilityLabel={`${testID}-badges`}>
+        testID={`${testID}-badges`}>
         {badges}
       </Box>
     ) : null;
@@ -249,8 +248,7 @@ const ListItem = ({
         justifyContent="center"
         alignItems="center"
         alignSelf={leadingAlign}
-        testID={`${testID}-index`}
-        accessibilityLabel={`${testID}-index`}>
+        testID={`${testID}-index`}>
         <Text variant="caption" color="neutralDarker">
           {typeof index === 'number' ? `${index}.` : index}
         </Text>
@@ -274,7 +272,6 @@ const ListItem = ({
         height={imageConfig.height}
         borderRadius={IMAGE_RADIUS}
         testID={`${testID}-image`}
-        accessibilityLabel={`${testID}-image`}
       />
       {imageBadge != null && imageBadge !== '' ? (
         <Box
@@ -305,12 +302,7 @@ const ListItem = ({
   ) : null;
 
   const contentColumn = (
-    <Box
-      flex={1}
-      shrink
-      gap="2xs"
-      testID={`${testID}-content`}
-      accessibilityLabel={`${testID}-content`}>
+    <Box flex={1} shrink gap="2xs" testID={`${testID}-content`}>
       {title ? (
         <Text
           variant="subtitle3Medium"
@@ -329,8 +321,7 @@ const ListItem = ({
       <Box
         gap="2xs"
         alignItems="flex-end"
-        testID={`${testID}-opposite`}
-        accessibilityLabel={`${testID}-opposite`}>
+        testID={`${testID}-opposite`}>
         {oppositeContent}
       </Box>
     ) : null;
@@ -345,8 +336,7 @@ const ListItem = ({
         borderRadius="xs"
         paddingHorizontal="m"
         paddingVertical="3xs"
-        testID={`${testID}-message`}
-        accessibilityLabel={`${testID}-message`}>
+        testID={`${testID}-message`}>
         {hideMessageIcon ? null : (
           <Icon
             name={MESSAGE_STYLES[messageType].icon}
@@ -406,7 +396,7 @@ const ListItem = ({
   return (
     <Box
       testID={testID}
-      accessibilityLabel={accessibilityLabel ?? testID}
+      accessibilityLabel={accessibilityLabel}
       accessibilityHint={accessibilityHint}
       backgroundColor={resolvedBackground}
       borderWidth={resolvedBorderWidth}
@@ -437,7 +427,6 @@ const ListItem = ({
         {leading != null ? (
           <Box
             testID={`${testID}-leading`}
-            accessibilityLabel={`${testID}-leading`}
             alignSelf={leadingAlign}>
             {leading}
           </Box>
@@ -451,8 +440,7 @@ const ListItem = ({
               onPress={handleImagePress}
               disabled={disabled}
               testID={`${testID}-image-pressable`}
-              accessibilityRole="imagebutton"
-              accessibilityLabel={`${testID}-image-pressable`}>
+              accessibilityRole="imagebutton">
               {imageNode}
             </Pressable>
           ) : (
@@ -468,8 +456,7 @@ const ListItem = ({
             disabled={disabled}
             style={styles.flex}
             testID={`${testID}-body-pressable`}
-            accessibilityRole="button"
-            accessibilityLabel={`${testID}-body-pressable`}>
+            accessibilityRole="button">
             {contentColumn}
           </Pressable>
         ) : (
@@ -485,8 +472,7 @@ const ListItem = ({
               disabled={disabled}
               hitSlop={8}
               testID={`${testID}-action-pressable`}
-              accessibilityRole="button"
-              accessibilityLabel={`${testID}-action-pressable`}>
+              accessibilityRole="button">
               {trailingContent}
             </Pressable>
           ) : (
@@ -495,20 +481,10 @@ const ListItem = ({
         ) : null}
       </Box>
 
-      {footer ? (
-        <Box
-          testID={`${testID}-footer`}
-          accessibilityLabel={`${testID}-footer`}>
-          {footer}
-        </Box>
-      ) : null}
+      {footer ? <Box testID={`${testID}-footer`}>{footer}</Box> : null}
 
       {collapsible && isExpanded && collapseContent ? (
-        <Box
-          testID={`${testID}-collapse-content`}
-          accessibilityLabel={`${testID}-collapse-content`}>
-          {collapseContent}
-        </Box>
+        <Box testID={`${testID}-collapse-content`}>{collapseContent}</Box>
       ) : null}
 
       {showCollapseButton ? (
@@ -517,8 +493,7 @@ const ListItem = ({
           disabled={disabled}
           testID={`${testID}-collapse-toggle`}
           accessibilityRole="button"
-          accessibilityState={{ expanded: isExpanded }}
-          accessibilityLabel={`${testID}-collapse-toggle`}>
+          accessibilityState={{ expanded: isExpanded }}>
           <Box
             backgroundColor={
               collapseButtonVariant === 'filled'

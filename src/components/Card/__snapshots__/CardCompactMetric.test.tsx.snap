@@ -2,8 +2,7 @@
 
 exports[`CardCompactMetric should render label and value 1`] = `
 <View
-  accessibilityLabel="card-compact-metric"
-  accessible={true}
+  accessible={false}
   style={
     [
       {
@@ -15,8 +14,7 @@ exports[`CardCompactMetric should render label and value 1`] = `
   testID="card-compact-metric"
 >
   <View
-    accessibilityLabel="card-compact-metric-label-row"
-    accessible={true}
+    accessible={false}
     style={
       [
         {
@@ -29,8 +27,6 @@ exports[`CardCompactMetric should render label and value 1`] = `
     testID="card-compact-metric-label-row"
   >
     <Text
-      accessibilityLabel="card-compact-metric-label"
-      accessible={true}
       style={
         [
           {
@@ -49,8 +45,7 @@ exports[`CardCompactMetric should render label and value 1`] = `
     </Text>
   </View>
   <View
-    accessibilityLabel="card-compact-metric-value-row"
-    accessible={true}
+    accessible={false}
     style={
       [
         {
@@ -63,8 +58,6 @@ exports[`CardCompactMetric should render label and value 1`] = `
     testID="card-compact-metric-value-row"
   >
     <Text
-      accessibilityLabel="card-compact-metric-value"
-      accessible={true}
       style={
         [
           {
