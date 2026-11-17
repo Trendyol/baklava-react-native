@@ -119,7 +119,6 @@ const Card = ({
         resizeMode="cover"
         style={styles.fill}
         testID={`${testID}-image`}
-        accessibilityLabel={`${testID}-image`}
       />
     );
   };
@@ -266,7 +265,7 @@ const Card = ({
       shadowRadius={showShadow ? 20 : undefined}
       elevation={showShadow ? 4 : undefined}
       testID={testID}
-      accessibilityLabel={accessibilityLabel ?? testID}
+      accessibilityLabel={accessibilityLabel}
       {...rest}>
       {renderVariant()}
     </Box>
@@ -282,7 +281,7 @@ const Card = ({
       disabled={disabled}
       accessibilityRole="button"
       accessibilityState={{ disabled }}
-      accessibilityLabel={accessibilityLabel ?? testID}
+      accessibilityLabel={accessibilityLabel}
       testID={`${testID}-pressable`}>
       {card}
     </Pressable>

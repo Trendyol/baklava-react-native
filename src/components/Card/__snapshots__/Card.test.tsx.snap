@@ -2,8 +2,7 @@
 
 exports[`Card should render a vertical card correctly 1`] = `
 <View
-  accessibilityLabel="card"
-  accessible={true}
+  accessible={false}
   style={
     [
       {
@@ -27,8 +26,7 @@ exports[`Card should render a vertical card correctly 1`] = `
     }
   >
     <View
-      accessibilityLabel="card-image-wrapper"
-      accessible={true}
+      accessible={false}
       style={
         [
           {
@@ -42,7 +40,6 @@ exports[`Card should render a vertical card correctly 1`] = `
       testID="card-image-wrapper"
     >
       <Image
-        accessibilityLabel="card-image"
         resizeMode="cover"
         source={
           {
@@ -71,8 +68,7 @@ exports[`Card should render a vertical card correctly 1`] = `
     }
   >
     <View
-      accessibilityLabel="card-content"
-      accessible={true}
+      accessible={false}
       style={
         [
           {
@@ -83,8 +79,6 @@ exports[`Card should render a vertical card correctly 1`] = `
       testID="card-content"
     >
       <Text
-        accessibilityLabel="card-description"
-        accessible={true}
         style={
           [
             {
@@ -102,8 +96,7 @@ exports[`Card should render a vertical card correctly 1`] = `
         Description
       </Text>
       <View
-        accessibilityLabel="card-badge"
-        accessible={true}
+        accessible={false}
         style={
           [
             {
@@ -114,8 +107,7 @@ exports[`Card should render a vertical card correctly 1`] = `
         testID="card-badge"
       >
         <View
-          accessibilityLabel="badge"
-          accessible={true}
+          accessible={false}
           style={
             [
               {
@@ -133,8 +125,7 @@ exports[`Card should render a vertical card correctly 1`] = `
           testID="badge"
         >
           <View
-            accessibilityLabel="badgeBackground"
-            accessible={true}
+            accessible={false}
             style={
               [
                 {},
@@ -154,8 +145,6 @@ exports[`Card should render a vertical card correctly 1`] = `
             testID="badgeBackground"
           />
           <Text
-            accessibilityLabel="badgeText"
-            accessible={true}
             style={
               [
                 {
@@ -183,8 +172,7 @@ exports[`Card should render a vertical card correctly 1`] = `
       </View>
     </View>
     <View
-      accessibilityLabel="card-actions"
-      accessible={true}
+      accessible={false}
       style={
         [
           {
@@ -254,8 +242,6 @@ exports[`Card should render a vertical card correctly 1`] = `
           }
         >
           <Text
-            accessibilityLabel="button-text"
-            accessible={true}
             style={
               [
                 {
