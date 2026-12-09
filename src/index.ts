@@ -1,4 +1,4 @@
-export { ThemeProvider } from '@ergenekonyigit/restyle';
+export * from './restyle';
 export { default as theme } from './theme';
 
 export { default as ActionBar } from './components/ActionBar/ActionBar';

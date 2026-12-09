@@ -87,6 +87,38 @@ export default function Main() {
 }
 ```
 
+### Styling API for custom components
+
+Baklava components are built on a small styling API, and it is exported from the package root so custom components can use the same props and theme without depending on `@ergenekonyigit/restyle` (or on deep paths such as `@trendyol/baklava-react-native/src/theme`):
+
+```tsx
+import {
+  Text,
+  Theme,
+  VariantProps,
+  createBox,
+  useTheme,
+} from '@trendyol/baklava-react-native';
+
+type TextVariant = VariantProps<Theme, 'textVariants'>;
+
+const Card = createBox<Theme>();
+
+const Price = ({ variant = 'subtitle01Bold' }: TextVariant) => {
+  const { colors } = useTheme<Theme>();
+
+  return (
+    <Card p="xs" borderRadii="m" backgroundColor="neutralFull">
+      <Text variant={variant} color="primaryKey">
+        {colors.primaryKey}
+      </Text>
+    </Card>
+  );
+};
+```
+
+`ThemeProvider`, `ThemeContext`, `useTheme`, `useRestyle`, `useResponsiveProp`, `createTheme`, `createBox`, `createText`, `createVariant`, `createRestyleComponent`, `createRestyleFunction` and `composeRestyleFunctions` are re-exported together with their types (`Theme`, `VariantProps`, `ResponsiveValue`, `BoxProps`, `TextProps`, `BaseTheme` and the restyle prop types).
+
 ### Run it locally
 
 1. Clone the project
