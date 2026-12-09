@@ -17,7 +17,8 @@ const BadgeMeta: Meta<typeof Badge> = {
       control: { type: 'radio' },
     },
     icon: {
-      options: iconList,
+      options: ['none', ...iconList],
+      mapping: { none: null },
       control: { type: 'select' },
     },
     size: {
