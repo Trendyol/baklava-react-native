@@ -249,6 +249,29 @@ describe('Badge', () => {
     );
   });
 
+  test('should not render badgeIcon when icon is null on a variant that has one', () => {
+    // when
+    const { queryByTestId, getByTestId } = render(
+      <Badge variant="success" text="Lorem Ipsum" icon={null} />,
+    );
+
+    // then
+    expect(getByTestId('badgeText')).toBeTruthy();
+    expect(queryByTestId('badgeIcon')).toBeNull();
+    expect(queryByTestId('badgeIconBox')).toBeNull();
+  });
+
+  test('should render variant icon when icon is undefined', () => {
+    // when
+    const { getByTestId } = render(
+      <Badge variant="danger" text="Lorem Ipsum" />,
+    );
+    const badgeIcon = getByTestId('badgeIcon');
+
+    // then
+    expect(badgeIcon.props.title).toBe('close-fill');
+  });
+
   test('should render correctly only icon badge', () => {
     // when
     const { toJSON, getByTestId } = render(

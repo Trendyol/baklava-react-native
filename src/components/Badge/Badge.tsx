@@ -71,8 +71,10 @@ const Badge = ({
       default:
         iconName = undefined;
     }
-    if (icon) {
-      iconName = icon;
+    // `undefined` means "not provided" so the variant default applies, while an
+    // explicit `null` opts out of the icon the variant would otherwise add.
+    if (icon !== undefined) {
+      iconName = icon ?? undefined;
     }
     if (!iconName) {
       return null;

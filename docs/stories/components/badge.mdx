@@ -63,9 +63,10 @@ Badge text.
 
 #### icon
 
-Type: `string`
+Type: `string | null`
 
-Badge icon.
+Badge icon. Variants with an icon (`neutral`, `success`, `warning`, `danger`)
+add their own; pass `null` to remove it, or an icon name to replace it.
 
 #### transparent
 
