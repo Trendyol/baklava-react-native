@@ -4,27 +4,51 @@
 import figma from 'figma';
 const instance = figma.selectedInstance;
 
-const slot1 = instance.getSlot('Slot 1');
-const btn = instance.findInstance('Button');
-const checkbox = instance.findInstance('Checkbox');
-let btnCode;
-let checkboxCode;
-if (btn && btn.type === 'INSTANCE') {
-  btnCode = btn.executeTemplate().example;
-}
-if (checkbox && checkbox.type === 'INSTANCE') {
-  checkboxCode = checkbox.executeTemplate().example;
-}
+const type = instance.getEnum('Type', {
+  Placeholder: 'placeholder',
+  Vertical: 'vertical',
+  Checkbox: 'checkbox',
+  Horizontal: 'horizontal',
+});
+const direction = type === 'horizontal' ? 'horizontal' : 'vertical';
+
+const slot1 = type === 'placeholder' ? instance.getSlot('Slot 1') : undefined;
+
+/**
+ * `Button Count` can be 1-3 and every variant keeps its buttons as direct
+ * children. Collecting the connected Button instances keeps the generated
+ * snippet in sync with the count and with the Button mapping.
+ */
+const buttons = instance
+  .findConnectedInstances(n => n.codeConnectId() === 'button', {
+    traverseInstances: true,
+  })
+  .filter(n => n.type === 'INSTANCE')
+  .map(n => n.executeTemplate().example);
+
+const checkboxLabel = instance
+  .findLayers(n => n.type === 'TEXT')
+  .map(n => (n.type === 'TEXT' ? n.textContent : ''))
+  .find(Boolean);
+
+const checkbox =
+  type === 'checkbox'
+    ? figma.code`<Checkbox checked label="${
+        checkboxLabel ?? 'Checkbox'
+      }" onPress={() => {}} />`
+    : '';
 
 export default {
   example: figma.code`
-    <ActionBar>
-      ${slot1}
-      ${checkboxCode}
-      ${btnCode}
+    <ActionBar direction="${direction}">
+      ${slot1 ? slot1 : ''}
+      ${checkbox}
+      ${buttons}
     </ActionBar>
   `,
-  imports: ["import { ActionBar } from '@trendyol/baklava-react-native'"],
+  imports: [
+    "import { ActionBar, Checkbox } from '@trendyol/baklava-react-native'",
+  ],
   id: 'action-bar',
   metadata: { nestable: false },
 };

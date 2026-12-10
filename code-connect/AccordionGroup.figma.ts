@@ -4,26 +4,21 @@
 import figma from 'figma';
 const instance = figma.selectedInstance;
 
-const child0 = instance.findConnectedInstances(n => n.name === 'Accordion', {
-  traverseInstances: true,
-})[0];
-const child1 = instance.findConnectedInstances(n => n.name === 'Accordion', {
-  traverseInstances: true,
-})[1];
-let a0;
-let a1;
-if (child0 && child0.type === 'INSTANCE') {
-  a0 = child0.executeTemplate().example;
-}
-if (child1 && child1.type === 'INSTANCE') {
-  a1 = child1.executeTemplate().example;
-}
+/**
+ * `Accordion_list` can contain any number of Accordion instances. Collecting
+ * all connected Accordion items avoids dropping rows when the list grows.
+ */
+const items = instance
+  .findConnectedInstances(n => n.codeConnectId() === 'accordion', {
+    traverseInstances: true,
+  })
+  .filter(n => n.type === 'INSTANCE')
+  .map(n => n.executeTemplate().example);
 
 export default {
   example: figma.code`
     <AccordionGroup>
-      ${a0}
-      ${a1}
+      ${items}
     </AccordionGroup>
   `,
   imports: ["import { AccordionGroup } from '@trendyol/baklava-react-native'"],
