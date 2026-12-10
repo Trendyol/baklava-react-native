@@ -150,8 +150,10 @@ describe('ActionBar', () => {
     expect(style.backgroundColor).toBe(theme.colors.neutralFull);
     expect(style.paddingHorizontal).toBe(theme.spacing.m);
     expect(style.paddingTop).toBe(theme.spacing.m);
-    expect(style.borderTopLeftRadius).toBe(theme.borderRadii.l);
-    expect(style.borderTopRightRadius).toBe(theme.borderRadii.l);
+    expect(style.flexDirection).toBe('column');
+    expect(style.alignItems).toBe('stretch');
+    expect(style.borderTopLeftRadius).toBe(theme.borderRadii.xl);
+    expect(style.borderTopRightRadius).toBe(theme.borderRadii.xl);
     expect(style.shadowColor).toBe(theme.colors.neutralDarker);
     expect(style.shadowOffset).toEqual({ width: 0, height: -4 });
     expect(style.shadowOpacity).toBe(0.15);
@@ -172,5 +174,31 @@ describe('ActionBar', () => {
     expect(flattenStyle(actionBar.props.style).backgroundColor).toBe(
       theme.colors.primaryKey,
     );
+  });
+
+  test('should stack actions vertically by default', () => {
+    const { getByTestId } = render(
+      <ActionBar testID="actionBar">
+        <Text>First</Text>
+        <Text>Second</Text>
+      </ActionBar>,
+    );
+    const style = flattenStyle(getByTestId('actionBar').props.style);
+
+    expect(style.flexDirection).toBe('column');
+    expect(style.alignItems).toBe('stretch');
+  });
+
+  test('should lay actions side by side with direction horizontal', () => {
+    const { getByTestId } = render(
+      <ActionBar testID="actionBar" direction="horizontal">
+        <Text>First</Text>
+        <Text>Second</Text>
+      </ActionBar>,
+    );
+    const style = flattenStyle(getByTestId('actionBar').props.style);
+
+    expect(style.flexDirection).toBe('row');
+    expect(style.alignItems).toBe('center');
   });
 });

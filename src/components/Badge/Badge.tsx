@@ -45,7 +45,7 @@ const BadgeText = createRestyleComponent<
 
 const Badge = ({
   variant = 'default',
-  icon,
+  icon: iconProp,
   color,
   backgroundColor,
   text,
@@ -68,13 +68,16 @@ const Badge = ({
       case 'danger':
         iconName = 'close-fill';
         break;
+      case 'ai':
+        iconName = 'ai';
+        break;
       default:
         iconName = undefined;
     }
     // `undefined` means "not provided" so the variant default applies, while an
     // explicit `null` opts out of the icon the variant would otherwise add.
-    if (icon !== undefined) {
-      iconName = icon ?? undefined;
+    if (iconProp !== undefined) {
+      iconName = iconProp ?? undefined;
     }
     if (!iconName) {
       return null;
@@ -89,7 +92,7 @@ const Badge = ({
         />
       </Box>
     );
-  }, [icon, color, variant, text]);
+  }, [iconProp, color, variant, text]);
 
   const bgColor =
     theme.colors[`${backgroundColor as keyof Theme['colors']}`] ??

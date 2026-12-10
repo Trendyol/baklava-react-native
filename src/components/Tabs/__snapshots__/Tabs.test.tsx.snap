@@ -336,7 +336,11 @@ exports[`Tabs should render Tabs correctly 1`] = `
     accessible={true}
     style={
       [
-        {},
+        {
+          "gap": 16,
+          "padding": 16,
+          "width": "100%",
+        },
       ]
     }
     testID="tabsContentBox"

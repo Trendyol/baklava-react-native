@@ -93,6 +93,48 @@ ListItem is a flexible list row shell. It provides layout zones (leading, image,
 
 <br />
 
+## Border, radius and background examples
+
+These examples are available as the **Border, Radius & Background** story in the
+on-device Storybook and in the `ListItem` stories file.
+
+**Border + radius (Figma `variant="border"`):**
+
+```jsx
+<ListItem
+  variant="border"
+  title="Border + radius"
+  showActionButton>
+  <Text variant="body3">1 px border and 8 px radius</Text>
+</ListItem>
+```
+
+**Custom background + radius (no border):**
+
+```jsx
+<ListItem
+  variant="default"
+  backgroundColor="featuredContrast"
+  borderRadius="l"
+  title="Custom background + radius"
+  showActionButton>
+  <Text variant="body3">backgroundColor + borderRadius</Text>
+</ListItem>
+```
+
+**Custom background + border + radius:**
+
+```jsx
+<ListItem
+  variant="border"
+  backgroundColor="featuredContrast"
+  borderColor="featuredKey"
+  title="Custom background + border + radius"
+  showActionButton>
+  <Text variant="body3">featured card surface</Text>
+</ListItem>
+```
+
 ## Props
 
 #### leading
@@ -234,3 +276,141 @@ Trailing / action button press. Falls back to `onPress` if omitted.
 Type: `string`
 
 Optional test id prefix. Default value is `list-item`.
+
+
+#### variant
+
+Type: `'default' | 'divider' | 'box' | 'border'`
+
+Default: `'default'`
+
+Surface variant from Figma `List_Item` and `Basic_List_Item`:
+
+* `default`: plain row.
+* `divider`: 1 px bottom divider (`borderColor`).
+* `box`: 8 px corner radius.
+* `border`: 1 px border + 8 px corner radius.
+
+#### imageSize
+
+Type: `'small' | 'medium' | 'large'`
+
+Default: `'medium'`
+
+Image and count badge dimensions from Figma:
+
+* `small`: 32×48 image, 20 px badge.
+* `medium`: 48×72 image, 20 px badge.
+* `large`: 80×120 image, 30 px badge.
+
+#### topContent
+
+Type: `React.ReactNode`
+
+Full-width content above the main row (Figma `Show Top Content`). The row wraps
+with an 8 px gap; pass `Badge` nodes or any other content.
+
+#### backgroundColor / selectedBackgroundColor / pressedBackgroundColor
+
+Type: theme color or `ColorValue`
+
+Defaults: `neutralFull` / `primaryContrast` / `neutralLightest`.
+
+Use these for card fills that differ from the default. For example, a featured
+selected row can use `selectedBackgroundColor="featuredContrast"`.
+
+#### padding / gap
+
+Type: theme spacing token
+
+Defaults: `m` (16 px).
+
+Overrides the row inner padding and the gap between sections and horizontal
+zones.
+
+#### borderWidth / borderColor / borderRadius
+
+Type: `BoxProps` values
+
+These props apply independently from `selected`. They cover the border and
+radius overrides that are not carried by generated snippets:
+
+```jsx
+<ListItem
+  variant="border"
+  selected={selected}
+  selectedBackgroundColor="featuredContrast"
+  borderColor="featuredKey"
+  contentAlign="center"
+  leading={<RadioButton selected={selected} onPress={onSelect} />}
+  title="Üründen Kazan"
+/>
+```
+
+`variant="border"` uses a 1 px border and 8 px radius. Legacy `bordered` still
+works and keeps its existing selected-only `primaryKey` styling.
+
+#### dividerColor
+
+Type: theme color or `ColorValue`
+
+Defaults to `borderColor` for `variant="divider"` and `neutralLightest` for the
+legacy `divider` boolean.
+
+#### accessibilityLabel / accessibilityHint / accessibilityState
+
+Type: React Native accessibility props
+
+`accessibilityState` is merged over the built-in `{ selected, disabled }` state.
+Use these instead of relying on the generated `testID` labels when a row needs a
+meaningful screen reader announcement.
+
+#### contentAlign
+
+Type: `'flex-start' | 'center'`
+
+Default: `'flex-start'`
+
+Vertical alignment of the row content. Use `center` when the leading slot is a
+`Checkbox` or `RadioButton` and the content can grow to several lines, so the
+control stays vertically centered (Figma `List Item` root uses
+`alignItems: center`).
+
+#### leadingAlign
+
+Type: `'flex-start' | 'center'`
+
+Defaults to `contentAlign`. Overrides the vertical alignment of the leading slot
+only.
+
+#### bordered
+
+Type: `boolean`
+
+Default: `false`
+
+Draws the selected row outline from the Figma examples: `primaryContrast`
+background with a 1 px `primaryKey` border and a 6 px corner radius. Only
+applies when `selected` is true.
+
+#### badges
+
+Type: `React.ReactNode`
+
+Badge row rendered under the title (Figma `Badges` layer). Pass `Badge` nodes;
+the row is a left-aligned flex row with an 8 px gap.
+
+#### index
+
+Type: `number | string`
+
+Optional leading index badge (Figma `Product_Sorted`, e.g. `1.`). Rendered only
+when `leading` is not provided.
+
+#### divider
+
+Type: `boolean`
+
+Default: `false`
+
+Draws a 1 px `neutralLightest` divider between rows.

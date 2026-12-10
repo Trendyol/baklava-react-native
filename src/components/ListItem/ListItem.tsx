@@ -4,12 +4,43 @@ import Box from '../Box/Box';
 import Text from '../Text/Text';
 import Image from '../Image/Image';
 import Icon from '../Icon/Icon';
-import { ListItemProps } from './types';
+import type { TextVariants } from '../Text/Text';
+import { ListItemImageSize, ListItemProps, ListItemVariant } from './types';
 
-const IMAGE_WIDTH = 48;
-const IMAGE_HEIGHT = 72;
+const IMAGE_SIZES: Record<
+  ListItemImageSize,
+  {
+    width: number;
+    height: number;
+    badgeSize: number;
+    badgeLeft: number;
+    badgeTop: number;
+  }
+> = {
+  small: {
+    width: 32,
+    height: 48,
+    badgeSize: 20,
+    badgeLeft: 15,
+    badgeTop: -3,
+  },
+  medium: {
+    width: 48,
+    height: 72,
+    badgeSize: 20,
+    badgeLeft: 31,
+    badgeTop: -3,
+  },
+  large: {
+    width: 80,
+    height: 120,
+    badgeSize: 30,
+    badgeLeft: 55,
+    badgeTop: -5,
+  },
+};
+
 const IMAGE_RADIUS = 4;
-const BADGE_SIZE = 20;
 
 const DEFAULT_EXPAND_LABEL = 'Show More';
 const DEFAULT_COLLAPSE_LABEL = 'Collapse';
@@ -18,15 +49,32 @@ const ListItem = ({
   leading,
   children,
   trailing,
+  topContent,
   footer,
   collapseContent,
   image,
   imageBadge,
+  imageSize = 'medium',
   onImagePress,
+  variant = 'default',
   selected = false,
+  bordered = false,
+  divider = false,
   onPress,
   disabled = false,
   testID = 'list-item',
+  backgroundColor = 'neutralFull',
+  selectedBackgroundColor = 'primaryContrast',
+  pressedBackgroundColor = 'neutralLightest',
+  padding = 'm',
+  gap = 'm',
+  borderWidth,
+  borderColor,
+  borderRadius,
+  dividerColor,
+  accessibilityLabel,
+  accessibilityHint,
+  accessibilityState,
   collapsible = false,
   defaultExpanded = false,
   expanded: controlledExpanded,
@@ -35,12 +83,17 @@ const ListItem = ({
   collapseLabel = DEFAULT_COLLAPSE_LABEL,
   collapseButtonVariant = 'filled',
   collapseButtonVisibility = 'always',
+  contentAlign = 'flex-start',
+  leadingAlign = contentAlign,
   title,
+  badges,
+  index,
   showActionButton = false,
   onActionPress,
 }: ListItemProps) => {
   const [internalExpanded, setInternalExpanded] =
     React.useState(defaultExpanded);
+  const [isPressed, setIsPressed] = React.useState(false);
 
   const isControlled = controlledExpanded !== undefined;
   const isExpanded = isControlled ? controlledExpanded : internalExpanded;
@@ -93,8 +146,18 @@ const ListItem = ({
     onImagePress();
   }, [disabled, onImagePress]);
 
+  const handlePressIn = React.useCallback(() => {
+    if (!disabled) {
+      setIsPressed(true);
+    }
+  }, [disabled]);
+
+  const handlePressOut = React.useCallback(() => {
+    setIsPressed(false);
+  }, []);
+
   const trailingNode = React.useMemo(() => {
-    if (trailing) {
+    if (trailing != null) {
       return trailing;
     }
     if (!showActionButton) {
@@ -111,6 +174,7 @@ const ListItem = ({
   }, [trailing, showActionButton, testID]);
 
   const showTrailing = trailing != null || showActionButton;
+  const isDefaultAction = trailing == null && showActionButton;
   const hasBodyPress = Boolean(onPress);
   /** Default chevron is always an action target; custom trailing only if handlers exist */
   const hasActionPress =
@@ -120,12 +184,52 @@ const ListItem = ({
   const showCollapseButton =
     collapsible && (collapseButtonVisibility === 'always' || isExpanded);
 
+  const badgeRow =
+    badges != null ? (
+      <Box
+        flexDirection="row"
+        flexWrap="wrap"
+        alignItems="center"
+        gap="2xs"
+        testID={`${testID}-badges`}
+        accessibilityLabel={`${testID}-badges`}>
+        {badges}
+      </Box>
+    ) : null;
+
+  const indexNode =
+    leading == null && index != null ? (
+      <Box
+        backgroundColor="neutralLightest"
+        borderRadius="xs"
+        paddingHorizontal="3xs"
+        paddingVertical="4xs"
+        justifyContent="center"
+        alignItems="center"
+        alignSelf={leadingAlign}
+        testID={`${testID}-index`}
+        accessibilityLabel={`${testID}-index`}>
+        <Text variant="caption" color="neutralDarker">
+          {typeof index === 'number' ? `${index}.` : index}
+        </Text>
+      </Box>
+    ) : null;
+
+  const imageConfig = IMAGE_SIZES[imageSize];
+  const imageBadgeVariant: TextVariants =
+    imageSize === 'large' ? 'subtitle3Medium' : 'caption';
+
   const imageNode = image ? (
-    <Box testID={`${testID}-image-wrap`} style={styles.imageWrap}>
+    <Box
+      testID={`${testID}-image-wrap`}
+      style={[
+        styles.imageWrap,
+        { width: imageConfig.width, height: imageConfig.height },
+      ]}>
       <Image
         source={{ uri: image }}
-        width={IMAGE_WIDTH}
-        height={IMAGE_HEIGHT}
+        width={imageConfig.width}
+        height={imageConfig.height}
         borderRadius={IMAGE_RADIUS}
         testID={`${testID}-image`}
         accessibilityLabel={`${testID}-image`}
@@ -136,9 +240,19 @@ const ListItem = ({
           backgroundColor="infoKey"
           alignItems="center"
           justifyContent="center"
-          style={styles.imageBadge}>
+          style={[
+            styles.imageBadge,
+            {
+              top: imageConfig.badgeTop,
+              left: imageConfig.badgeLeft,
+              width: imageConfig.badgeSize,
+              height: imageConfig.badgeSize,
+              borderRadius: imageConfig.badgeSize / 2,
+              minWidth: imageConfig.badgeSize,
+            },
+          ]}>
           <Text
-            variant="body3"
+            variant={imageBadgeVariant}
             color="neutralFull"
             testID={`${testID}-image-badge-text`}>
             {String(imageBadge)}
@@ -163,31 +277,89 @@ const ListItem = ({
           {title}
         </Text>
       ) : null}
+      {badgeRow}
       {children}
     </Box>
+  );
+
+  const showDivider = divider || (variant as ListItemVariant) === 'divider';
+  const isBorderVariant = variant === 'border';
+  const isLegacyBordered = bordered && selected;
+
+  const hasBorder = isBorderVariant || isLegacyBordered || borderColor != null;
+  const resolvedBorderWidth = borderWidth ?? (hasBorder ? 1 : undefined);
+  const resolvedBorderColor =
+    borderColor ??
+    (isBorderVariant || borderWidth != null
+      ? 'borderColor'
+      : isLegacyBordered
+      ? 'primaryKey'
+      : undefined);
+  const resolvedBorderRadius =
+    borderRadius ??
+    (variant === 'box' || isBorderVariant
+      ? 'l'
+      : isLegacyBordered
+      ? 'm'
+      : undefined);
+  const resolvedBackground = isPressed
+    ? pressedBackgroundColor
+    : selected
+    ? selectedBackgroundColor
+    : backgroundColor;
+
+  const trailingContent = isDefaultAction ? (
+    <Box
+      width={32}
+      height={32}
+      alignItems="center"
+      justifyContent="center"
+      borderRadius="m">
+      {trailingNode}
+    </Box>
+  ) : (
+    trailingNode
   );
 
   return (
     <Box
       testID={testID}
-      accessibilityLabel={testID}
-      backgroundColor={selected ? 'primaryContrast' : 'neutralFull'}
+      accessibilityLabel={accessibilityLabel ?? testID}
+      accessibilityHint={accessibilityHint}
+      backgroundColor={resolvedBackground}
+      borderWidth={resolvedBorderWidth}
+      borderColor={resolvedBorderColor}
+      borderRadius={resolvedBorderRadius}
       opacity={disabled ? 0.5 : 1}
-      padding="m"
-      gap="m"
-      accessibilityState={{ selected, disabled }}>
+      padding={padding}
+      gap={gap}
+      accessibilityState={{ selected, disabled, ...accessibilityState }}>
+      {topContent != null ? (
+        <Box
+          flexDirection="row"
+          flexWrap="wrap"
+          alignItems="center"
+          gap="2xs"
+          testID={`${testID}-top-content`}>
+          {topContent}
+        </Box>
+      ) : null}
+
       <Box
         flexDirection="row"
-        alignItems="flex-start"
-        gap="m"
+        alignItems={contentAlign}
+        gap={gap}
         testID={`${testID}-row`}>
-        {leading ? (
+        {leading != null ? (
           <Box
             testID={`${testID}-leading`}
-            accessibilityLabel={`${testID}-leading`}>
+            accessibilityLabel={`${testID}-leading`}
+            alignSelf={leadingAlign}>
             {leading}
           </Box>
         ) : null}
+
+        {indexNode}
 
         {imageNode ? (
           hasImagePress ? (
@@ -207,6 +379,8 @@ const ListItem = ({
         {hasBodyPress ? (
           <Pressable
             onPress={handleBodyPress}
+            onPressIn={handlePressIn}
+            onPressOut={handlePressOut}
             disabled={disabled}
             style={styles.flex}
             testID={`${testID}-body-pressable`}
@@ -227,24 +401,10 @@ const ListItem = ({
               testID={`${testID}-action-pressable`}
               accessibilityRole="button"
               accessibilityLabel={`${testID}-action-pressable`}>
-              <Box
-                width={32}
-                height={32}
-                alignItems="center"
-                justifyContent="center"
-                borderRadius="xs">
-                {trailingNode}
-              </Box>
+              {trailingContent}
             </Pressable>
           ) : (
-            <Box
-              width={32}
-              height={32}
-              alignItems="center"
-              justifyContent="center"
-              testID={`${testID}-trailing`}>
-              {trailingNode}
-            </Box>
+            <Box testID={`${testID}-trailing`}>{trailingContent}</Box>
           )
         ) : null}
       </Box>
@@ -302,6 +462,22 @@ const ListItem = ({
           </Box>
         </Pressable>
       ) : null}
+
+      {showDivider ? (
+        <Box
+          accessible={false}
+          position="absolute"
+          bottom={0}
+          left={0}
+          right={0}
+          height={1}
+          backgroundColor={
+            dividerColor ??
+            (variant === 'divider' ? 'borderColor' : 'neutralLightest')
+          }
+          testID={`${testID}-divider`}
+        />
+      ) : null}
     </Box>
   );
 };
@@ -313,17 +489,9 @@ const styles = StyleSheet.create({
   },
   imageWrap: {
     position: 'relative',
-    width: IMAGE_WIDTH,
-    height: IMAGE_HEIGHT,
   },
   imageBadge: {
     position: 'absolute',
-    top: -10,
-    right: -6,
-    width: BADGE_SIZE,
-    height: BADGE_SIZE,
-    borderRadius: BADGE_SIZE / 2,
-    minWidth: BADGE_SIZE,
   },
 });
 

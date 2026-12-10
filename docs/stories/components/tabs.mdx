@@ -56,6 +56,33 @@ Tabs are used to organize related content. They allow the user to navigate betwe
 </Tabs>
 ```
 
+### Tabs.Content
+
+`Tabs.Content` renders its children only when its `value` matches the active tab value. Inactive content is not mounted.
+
+The content container is full width, has a default padding of `16px`, and applies `16px` spacing between its children. Its height is determined by its content. These defaults can be overridden with Box props such as `padding`, `gap`, `width`, `flex`, and `backgroundColor`.
+
+```jsx
+<Tabs.Content value="tab1">
+  <Text>First item</Text>
+  <Text>Second item</Text>
+</Tabs.Content>
+
+<Tabs.Content value="tab2" padding="s" gap="xs">
+  <Text>Content with custom spacing</Text>
+</Tabs.Content>
+```
+
+#### value
+
+Type: `string`
+
+Matches the active tab value. The content is mounted only while its value is active.
+
+#### Box props
+
+`Tabs.Content` accepts all Box/View props. The default `padding`, `gap`, and `width` values can be overridden by passing the corresponding props.
+
 ## Props
 
 #### value

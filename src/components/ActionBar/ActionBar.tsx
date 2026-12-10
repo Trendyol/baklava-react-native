@@ -4,8 +4,19 @@ import { Portal } from '@gorhom/portal';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Box from '../Box/Box';
 
+type ActionBarDirection = 'vertical' | 'horizontal';
+
 type ActionBarProps = React.ComponentProps<typeof Box> & {
   children: React.ReactNode;
+  /**
+   * Layout direction of the actions (Figma `Action_Bar` → `Type`).
+   * - `horizontal`: actions side by side (Figma `Type: Horizontal`)
+   * - `vertical`: actions stacked, buttons stretched to full width
+   *   (Figma `Type: Vertical`, default)
+   *
+   * @default 'vertical'
+   */
+  direction?: ActionBarDirection;
   disableSafeArea?: boolean;
   testID?: string;
   accessibilityLabel?: string;
@@ -13,6 +24,7 @@ type ActionBarProps = React.ComponentProps<typeof Box> & {
 
 const ActionBar = ({
   children,
+  direction = 'vertical',
   disableSafeArea = false,
   testID,
   accessibilityLabel,
@@ -47,8 +59,11 @@ const ActionBar = ({
         backgroundColor="neutralFull"
         paddingHorizontal="m"
         paddingTop="m"
-        borderTopLeftRadius="l"
-        borderTopRightRadius="l"
+        flexDirection={direction === 'vertical' ? 'column' : 'row'}
+        alignItems={direction === 'vertical' ? 'stretch' : 'center'}
+        justifyContent={direction === 'vertical' ? 'flex-end' : undefined}
+        borderTopLeftRadius="xl"
+        borderTopRightRadius="xl"
         shadowColor="neutralDarker"
         shadowOffset={shadowOffset}
         shadowOpacity={0.15}
