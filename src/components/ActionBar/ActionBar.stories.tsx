@@ -10,6 +10,15 @@ import Icon from '../Icon/Icon';
 const meta: Meta<typeof ActionBar> = {
   title: 'ActionBar',
   component: ActionBar,
+  argTypes: {
+    direction: {
+      options: ['vertical', 'horizontal'],
+      control: { type: 'radio' },
+    },
+  },
+  args: {
+    direction: 'vertical',
+  },
 };
 
 export default meta;
@@ -224,6 +233,37 @@ export const DisabledSafeArea: Story = {
           size="l"
           label="Primary Button"
           filled
+          onPress={() => {}}
+        />
+      </ActionBar>
+    </Box>
+  ),
+};
+
+export const Horizontal: Story = {
+  render: () => (
+    <Box p="m">
+      <Text variant="subtitle01Bold" mb="s">
+        Horizontal (Figma Type: Horizontal)
+      </Text>
+      <Text color="neutralDark">
+        Actions sit side by side. Use `flex={1}` on each button so both share
+        the width equally (Figma `Flex: True`).
+      </Text>
+      <ActionBar direction="horizontal">
+        <Button
+          variant="secondary"
+          kind="neutral"
+          size="l"
+          label="Geri Dön"
+          flex={1}
+          onPress={() => {}}
+        />
+        <Button
+          variant="primary"
+          size="l"
+          label="Devam Et"
+          flex={1}
           onPress={() => {}}
         />
       </ActionBar>

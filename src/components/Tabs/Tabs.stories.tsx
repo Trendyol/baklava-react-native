@@ -42,14 +42,10 @@ export const Basic: Story = {
             <Tabs.Option value="tab2" title="Tab Title" />
           </Tabs.List>
           <Tabs.Content value="tab1">
-            <Box mt="s">
-              <Text>Tab 1 Content</Text>
-            </Box>
+            <Text>Tab 1 Content</Text>
           </Tabs.Content>
           <Tabs.Content value="tab2">
-            <Box mt="s">
-              <Text>Tab 2 Content</Text>
-            </Box>
+            <Text>Tab 2 Content</Text>
           </Tabs.Content>
         </Tabs>
       </>
@@ -106,14 +102,10 @@ export const Cases: Story = {
               <Tabs.Option value="tab2" title="Tab Title" />
             </Tabs.List>
             <Tabs.Content value="tab1">
-              <Box mt="s">
-                <Text>Tab 1 Content</Text>
-              </Box>
+              <Text>Tab 1 Content</Text>
             </Tabs.Content>
             <Tabs.Content value="tab2">
-              <Box mt="s">
-                <Text>Tab 2 Content</Text>
-              </Box>
+              <Text>Tab 2 Content</Text>
             </Tabs.Content>
           </Tabs>
         </Box>
@@ -131,19 +123,13 @@ export const Cases: Story = {
               />
             </Tabs.List>
             <Tabs.Content value="tab1">
-              <Box mt="s">
-                <Text>Tab 1 Content</Text>
-              </Box>
+              <Text>Tab 1 Content</Text>
             </Tabs.Content>
             <Tabs.Content value="tab2">
-              <Box mt="s">
-                <Text>Tab 2 Content</Text>
-              </Box>
+              <Text>Tab 2 Content</Text>
             </Tabs.Content>
             <Tabs.Content value="tab3">
-              <Box mt="s">
-                <Text>Tab 3 Content</Text>
-              </Box>
+              <Text>Tab 3 Content</Text>
             </Tabs.Content>
           </Tabs>
         </Box>
@@ -159,14 +145,10 @@ export const Cases: Story = {
               <Tabs.Option value="tab2" title="Tab Title" caption="Caption" />
             </Tabs.List>
             <Tabs.Content value="tab1">
-              <Box mt="s">
-                <Text>Tab 1 Content</Text>
-              </Box>
+              <Text>Tab 1 Content</Text>
             </Tabs.Content>
             <Tabs.Content value="tab2">
-              <Box mt="s">
-                <Text>Tab 2 Content</Text>
-              </Box>
+              <Text>Tab 2 Content</Text>
             </Tabs.Content>
           </Tabs>
         </Box>
@@ -181,29 +163,19 @@ export const Cases: Story = {
               <Tabs.Option value="tab5" title="Tab Title" caption="Caption" />
             </Tabs.List>
             <Tabs.Content value="tab1">
-              <Box mt="s">
-                <Text>Tab 1 Content</Text>
-              </Box>
+              <Text>Tab 1 Content</Text>
             </Tabs.Content>
             <Tabs.Content value="tab2">
-              <Box mt="s">
-                <Text>Tab 2 Content</Text>
-              </Box>
+              <Text>Tab 2 Content</Text>
             </Tabs.Content>
             <Tabs.Content value="tab3">
-              <Box mt="s">
-                <Text>Tab 3 Content</Text>
-              </Box>
+              <Text>Tab 3 Content</Text>
             </Tabs.Content>
             <Tabs.Content value="tab4">
-              <Box mt="s">
-                <Text>Tab 4 Content</Text>
-              </Box>
+              <Text>Tab 4 Content</Text>
             </Tabs.Content>
             <Tabs.Content value="tab5">
-              <Box mt="s">
-                <Text>Tab 5 Content</Text>
-              </Box>
+              <Text>Tab 5 Content</Text>
             </Tabs.Content>
           </Tabs>
         </Box>
@@ -238,19 +210,13 @@ export const IconAndBadge: Story = {
               <Tabs.Option value="tab3" title="Tab Title" />
             </Tabs.List>
             <Tabs.Content value="tab1">
-              <Box mt="s">
-                <Text>Tab 1 Content</Text>
-              </Box>
+              <Text>Tab 1 Content</Text>
             </Tabs.Content>
             <Tabs.Content value="tab2">
-              <Box mt="s">
-                <Text>Tab 2 Content</Text>
-              </Box>
+              <Text>Tab 2 Content</Text>
             </Tabs.Content>
             <Tabs.Content value="tab3">
-              <Box mt="s">
-                <Text>Tab 3 Content</Text>
-              </Box>
+              <Text>Tab 3 Content</Text>
             </Tabs.Content>
           </Tabs>
         </Box>
@@ -268,19 +234,13 @@ export const IconAndBadge: Story = {
               <Tabs.Option value="tab3" title="Tab Title" />
             </Tabs.List>
             <Tabs.Content value="tab1">
-              <Box mt="s">
-                <Text>Tab 1 Content</Text>
-              </Box>
+              <Text>Tab 1 Content</Text>
             </Tabs.Content>
             <Tabs.Content value="tab2">
-              <Box mt="s">
-                <Text>Tab 2 Content</Text>
-              </Box>
+              <Text>Tab 2 Content</Text>
             </Tabs.Content>
             <Tabs.Content value="tab3">
-              <Box mt="s">
-                <Text>Tab 3 Content</Text>
-              </Box>
+              <Text>Tab 3 Content</Text>
             </Tabs.Content>
           </Tabs>
         </Box>
@@ -299,19 +259,13 @@ export const IconAndBadge: Story = {
               <Tabs.Option value="tab3" title="Tab Title" />
             </Tabs.List>
             <Tabs.Content value="tab1">
-              <Box mt="s">
-                <Text>Tab 1 Content</Text>
-              </Box>
+              <Text>Tab 1 Content</Text>
             </Tabs.Content>
             <Tabs.Content value="tab2">
-              <Box mt="s">
-                <Text>Tab 2 Content</Text>
-              </Box>
+              <Text>Tab 2 Content</Text>
             </Tabs.Content>
             <Tabs.Content value="tab3">
-              <Box mt="s">
-                <Text>Tab 3 Content</Text>
-              </Box>
+              <Text>Tab 3 Content</Text>
             </Tabs.Content>
           </Tabs>
         </Box>
@@ -329,19 +283,13 @@ export const IconAndBadge: Story = {
               <Tabs.Option value="tab3" title="Tab Title" redDot />
             </Tabs.List>
             <Tabs.Content value="tab1">
-              <Box mt="s">
-                <Text>Tab 1 Content</Text>
-              </Box>
+              <Text>Tab 1 Content</Text>
             </Tabs.Content>
             <Tabs.Content value="tab2">
-              <Box mt="s">
-                <Text>Tab 2 Content</Text>
-              </Box>
+              <Text>Tab 2 Content</Text>
             </Tabs.Content>
             <Tabs.Content value="tab3">
-              <Box mt="s">
-                <Text>Tab 3 Content</Text>
-              </Box>
+              <Text>Tab 3 Content</Text>
             </Tabs.Content>
           </Tabs>
         </Box>
@@ -363,17 +311,56 @@ export const Example: Story = {
             <Tabs.Option value="tab2" title="Tab Title" caption="Caption" />
           </Tabs.List>
           <Tabs.Content flex={1} value="tab1" backgroundColor="infoKey">
-            <Box mt="s">
-              <Text>Tab 1 Content</Text>
-            </Box>
+            <Text>Tab 1 Content</Text>
           </Tabs.Content>
           <Tabs.Content flex={1} value="tab2" backgroundColor="infoKey">
-            <Box mt="s">
-              <Text>Tab 2 Content</Text>
-            </Box>
+            <Text>Tab 2 Content</Text>
           </Tabs.Content>
         </Tabs>
       </Box>
+    );
+  },
+};
+
+/**
+ * Figma `Tab_Container` content slot: 16 px padding + 16 px gap between
+ * children, full width and content-driven height.
+ */
+export const ContentSpacing: Story = {
+  name: 'Content Spacing',
+  render: () => {
+    const [value, setValue] = useState('tab1');
+
+    return (
+      <>
+        <Text p="2xs" variant="subtitle01Bold">
+          Content Spacing
+        </Text>
+        <Text px="m" pb="2xs" variant="body3" color="neutralDark">
+          default 16 px padding/gap vs custom overrides
+        </Text>
+        <Box px="m" py="2xs" gap="m" backgroundColor="neutralLightest">
+          <Tabs value={value} onValueChange={setValue}>
+            <Tabs.List>
+              <Tabs.Option value="tab1" title="Default" />
+              <Tabs.Option value="tab2" title="Custom" />
+            </Tabs.List>
+            <Tabs.Content value="tab1">
+              <Box backgroundColor="infoContrast" padding="s">
+                <Text>First item</Text>
+              </Box>
+              <Box backgroundColor="infoContrast" padding="s">
+                <Text>Second item</Text>
+              </Box>
+            </Tabs.Content>
+            <Tabs.Content value="tab2" padding="s" gap="xs">
+              <Box backgroundColor="featuredContrast" padding="s">
+                <Text>Overridden spacing</Text>
+              </Box>
+            </Tabs.Content>
+          </Tabs>
+        </Box>
+      </>
     );
   },
 };

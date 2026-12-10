@@ -162,6 +162,61 @@ describe('Tabs', () => {
     expect(queryByTestId('content-tab2')).toBeNull();
   });
 
+  test('should apply content spacing and full width by default', () => {
+    // given
+    const { getByTestId } = render(
+      <Tabs value="tab1" onValueChange={jest.fn()}>
+        <Tabs.Content value="tab1">
+          <Text>Tab 1 Content</Text>
+        </Tabs.Content>
+      </Tabs>,
+    );
+
+    // when
+    const content = getByTestId('tabsContentBox');
+
+    // then
+    expect(content.props.style).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          gap: theme.spacing.m,
+          padding: theme.spacing.m,
+          width: '100%',
+        }),
+      ]),
+    );
+  });
+
+  test('should allow overriding default content layout props', () => {
+    // given
+    const { getByTestId } = render(
+      <Tabs value="tab1" onValueChange={jest.fn()}>
+        <Tabs.Content
+          value="tab1"
+          testID="customTabsContent"
+          padding="s"
+          gap="xs"
+          width="50%">
+          <Text>Tab 1 Content</Text>
+        </Tabs.Content>
+      </Tabs>,
+    );
+
+    // when
+    const content = getByTestId('customTabsContent');
+
+    // then
+    expect(content.props.style).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          gap: theme.spacing.xs,
+          padding: theme.spacing.s,
+          width: '50%',
+        }),
+      ]),
+    );
+  });
+
   test('should have neutralLight color when disabled', () => {
     // given
     const { getByTestId } = render(

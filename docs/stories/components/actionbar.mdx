@@ -138,6 +138,20 @@ Type: `React.ReactNode`
 
 Content rendered inside the Action Bar. Commonly used with `Button`, `Checkbox`, `Text` or `Icon`.
 
+#### direction
+
+Type: `'vertical' | 'horizontal'`
+
+Default: `'vertical'`
+
+Layout direction of the actions (Figma `Action_Bar` → `Type`).
+
+- `vertical`: actions stacked in a column and stretched to full width
+  (Figma `Type: Vertical`).
+- `horizontal`: actions side by side (Figma `Type: Horizontal`). Use
+  `flex={1}` on each button so they share the width equally
+  (Figma `Flex: True`).
+
 #### disableSafeArea
 
 Type: `boolean`

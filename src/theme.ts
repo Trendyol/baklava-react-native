@@ -128,6 +128,7 @@ const theme = createTheme({
     s: 4,
     m: 6,
     l: 8,
+    xl: 16,
     full: 999,
   },
   fonts: {
@@ -722,6 +723,14 @@ const theme = createTheme({
     danger: {
       backgroundColor: 'dangerContrast',
       color: 'dangerKey',
+    },
+    /**
+     * AI / recommendation badge (`Önerilen`). Light featured surface with the
+     * featured content color; the `ai` (sparkle) icon is used by default.
+     */
+    ai: {
+      backgroundColor: 'featuredContrast',
+      color: 'featuredKey',
     },
     transparent: {
       color: 'primaryKey',

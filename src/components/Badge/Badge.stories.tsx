@@ -5,7 +5,14 @@ import Text from '../Text/Text';
 import Badge from './Badge';
 import { iconList } from '../Icon/list';
 
-const variantList = ['default', 'neutral', 'success', 'warning', 'danger'];
+const variantList = [
+  'default',
+  'neutral',
+  'success',
+  'warning',
+  'danger',
+  'ai',
+];
 const sizeList = ['small', 'medium', 'large'];
 
 const BadgeMeta: Meta<typeof Badge> = {
@@ -196,6 +203,10 @@ export const WithBackground: Story = {
         <Box px="m" py="2xs">
           <Badge variant="danger" text="Danger" />
         </Box>
+
+        <Box px="m" py="2xs">
+          <Badge variant="ai" text="Önerilen" />
+        </Box>
       </>
     );
   },
@@ -231,4 +242,31 @@ export const WithoutBackground: Story = {
       </>
     );
   },
+};
+
+/**
+ * AI / recommendation badge (`Önerilen`). Defaults to the `ai` icon and
+ * featured light surface; the icon remains overridable.
+ */
+export const AI: Story = {
+  name: 'AI Badge',
+  render: () => (
+    <>
+      <Text p="2xs" variant="subtitle01Bold">
+        AI Badge
+      </Text>
+      <Box px="m" py="2xs" gap="m">
+        <Box flexDirection="row" alignItems="center" gap="m">
+          <Badge variant="ai" text="Önerilen" size="small" />
+          <Badge variant="ai" text="Önerilen" size="medium" />
+          <Badge variant="ai" text="Önerilen" size="large" />
+        </Box>
+        <Box flexDirection="row" alignItems="center" gap="m">
+          <Badge variant="ai" text="Önerilen" icon="star-fill" />
+          <Badge variant="ai" text="Özel ikon" icon="confetti" />
+          <Badge variant="ai" text="İkonsuz" icon={null} />
+        </Box>
+      </Box>
+    </>
+  ),
 };

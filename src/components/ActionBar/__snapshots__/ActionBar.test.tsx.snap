@@ -7,10 +7,13 @@ exports[`ActionBar should render ActionBar correctly 1`] = `
   style={
     [
       {
+        "alignItems": "stretch",
         "backgroundColor": "#FFFFFF",
-        "borderTopLeftRadius": 8,
-        "borderTopRightRadius": 8,
+        "borderTopLeftRadius": 16,
+        "borderTopRightRadius": 16,
+        "flexDirection": "column",
         "gap": 16,
+        "justifyContent": "flex-end",
         "paddingHorizontal": 16,
         "paddingTop": 16,
         "shadowColor": "#273142",

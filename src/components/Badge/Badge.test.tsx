@@ -123,6 +123,49 @@ describe('Badge', () => {
     expect(badgeComponent.props.children).toBe('Lorem Ipsum');
   });
 
+  test('should render badgeText correctly when ai', () => {
+    // when
+    const { toJSON, getByTestId } = render(
+      <Badge variant="ai" text="Önerilen" />,
+    );
+    const badgeComponent = getByTestId('badgeText');
+
+    // then
+    expect(toJSON()).toMatchSnapshot();
+    expect(badgeComponent.props.style[0].color).toBe(theme.colors.featuredKey);
+    expect(badgeComponent.props.children).toBe('Önerilen');
+  });
+
+  test('should render the sparkle icon by default for the ai variant', () => {
+    // when
+    const { getByTestId } = render(<Badge variant="ai" text="Önerilen" />);
+    const badgeIcon = getByTestId('badgeIcon');
+
+    // then
+    expect(badgeIcon.props.title).toBe('ai');
+    expect(badgeIcon.props.fill).toBe(theme.colors.featuredKey);
+  });
+
+  test('should allow overriding the ai icon', () => {
+    // when
+    const { getByTestId } = render(
+      <Badge variant="ai" text="Önerilen" icon="star-fill" />,
+    );
+
+    // then
+    expect(getByTestId('badgeIcon').props.title).toBe('star-fill');
+  });
+
+  test('should hide the ai icon when icon is null', () => {
+    // when
+    const { queryByTestId } = render(
+      <Badge variant="ai" text="Önerilen" icon={null} />,
+    );
+
+    // then
+    expect(queryByTestId('badgeIcon')).toBeNull();
+  });
+
   test('should render badgeIcon correctly when neutral', () => {
     // when
     const { toJSON, getByTestId } = render(

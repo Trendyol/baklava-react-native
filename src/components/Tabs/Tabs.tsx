@@ -217,6 +217,9 @@ const Content = ({ value, ...rest }: ContentProps) => {
     <Box
       testID="tabsContentBox"
       accessibilityLabel="tabsContentBox"
+      padding="m"
+      gap="m"
+      width="100%"
       {...rest}
     />
   ) : null;

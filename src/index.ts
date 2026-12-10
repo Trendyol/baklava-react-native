@@ -48,6 +48,8 @@ export type { ListItemProps } from './components/ListItem/types';
 export type {
   ListItemCollapseButtonVariant,
   ListItemCollapseButtonVisibility,
+  ListItemImageSize,
+  ListItemVariant,
 } from './components/ListItem/types';
 export type { TooltipRef } from './components/Tooltip/types';
 export type { CardProps, CardType, CardVariant } from './components/Card/types';

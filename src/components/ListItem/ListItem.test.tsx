@@ -1,8 +1,11 @@
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import theme from '../../theme';
 import { fireEvent, render } from '../../test-utils';
 import Text from '../Text/Text';
+import Badge from '../Badge/Badge';
 import Checkbox from '../Checkbox/Checkbox';
+import RadioButton from '../RadioButton/RadioButton';
 import ListItem from './ListItem';
 
 const SAMPLE_IMAGE =
@@ -44,6 +47,339 @@ describe('ListItem', () => {
     expect(getByTestId('row-checkbox')).toBeTruthy();
   });
 
+  test('should keep the row aligned to the top by default', () => {
+    const { getByTestId } = render(
+      <ListItem
+        title="Title"
+        leading={<Checkbox checked={false} testID="row-checkbox" />}
+      />,
+    );
+
+    expect(
+      StyleSheet.flatten(getByTestId('list-item-row').props.style).alignItems,
+    ).toBe('flex-start');
+    expect(
+      StyleSheet.flatten(getByTestId('list-item-leading').props.style)
+        .alignSelf,
+    ).toBe('flex-start');
+  });
+
+  test('should center the leading slot when contentAlign is center', () => {
+    const { getByTestId } = render(
+      <ListItem
+        title="Title"
+        contentAlign="center"
+        leading={<Checkbox checked={false} testID="row-checkbox" />}
+      />,
+    );
+
+    expect(
+      StyleSheet.flatten(getByTestId('list-item-row').props.style).alignItems,
+    ).toBe('center');
+    expect(
+      StyleSheet.flatten(getByTestId('list-item-leading').props.style)
+        .alignSelf,
+    ).toBe('center');
+  });
+
+  test('should let leadingAlign override contentAlign for the leading slot', () => {
+    const { getByTestId } = render(
+      <ListItem
+        title="Title"
+        contentAlign="center"
+        leadingAlign="flex-start"
+        leading={<Checkbox checked={false} testID="row-checkbox" />}
+      />,
+    );
+
+    expect(
+      StyleSheet.flatten(getByTestId('list-item-row').props.style).alignItems,
+    ).toBe('center');
+    expect(
+      StyleSheet.flatten(getByTestId('list-item-leading').props.style)
+        .alignSelf,
+    ).toBe('flex-start');
+  });
+
+  test('should not draw a border for a selected row by default', () => {
+    const { getByTestId } = render(<ListItem selected title="Title" />);
+
+    const style = StyleSheet.flatten(getByTestId('list-item').props.style);
+
+    expect(style.backgroundColor).toBe(theme.colors.primaryContrast);
+    expect(style.borderWidth).toBeUndefined();
+    expect(style.borderColor).toBeUndefined();
+    expect(style.borderRadius).toBeUndefined();
+  });
+
+  test('should draw the selected outline when bordered is set', () => {
+    const { getByTestId } = render(
+      <ListItem selected bordered title="Title" />,
+    );
+
+    const style = StyleSheet.flatten(getByTestId('list-item').props.style);
+
+    expect(style.backgroundColor).toBe(theme.colors.primaryContrast);
+    expect(style.borderWidth).toBe(1);
+    expect(style.borderColor).toBe(theme.colors.primaryKey);
+    expect(style.borderRadius).toBe(theme.borderRadii.m);
+  });
+
+  test('should not draw a border when bordered is set but the row is not selected', () => {
+    const { getByTestId } = render(<ListItem bordered title="Title" />);
+
+    const style = StyleSheet.flatten(getByTestId('list-item').props.style);
+
+    expect(style.borderWidth).toBeUndefined();
+    expect(style.borderRadius).toBeUndefined();
+  });
+
+  test('should preserve legacy bordered styling with a variant', () => {
+    const { getByTestId } = render(
+      <ListItem selected bordered variant="box" title="Title" />,
+    );
+    const style = StyleSheet.flatten(getByTestId('list-item').props.style);
+
+    expect(style.borderWidth).toBe(1);
+    expect(style.borderColor).toBe(theme.colors.primaryKey);
+    expect(style.borderRadius).toBe(theme.borderRadii.l);
+  });
+
+  test('should render the badges row under the title', () => {
+    const { getByTestId } = render(
+      <ListItem
+        title="Product Title"
+        badges={
+          <>
+            <Badge text="Buybox: 2" size="small" />
+            <Badge text="Waiting" size="small" />
+          </>
+        }
+      />,
+    );
+
+    expect(getByTestId('list-item-badges')).toBeTruthy();
+    expect(
+      StyleSheet.flatten(getByTestId('list-item-badges').props.style)
+        .flexDirection,
+    ).toBe('row');
+  });
+
+  test('should not render a badges row when badges is omitted', () => {
+    const { queryByTestId } = render(<ListItem title="Title" />);
+
+    expect(queryByTestId('list-item-badges')).toBeNull();
+  });
+
+  test('should render the index badge when index is provided', () => {
+    const { getByTestId } = render(<ListItem index={3} title="Title" />);
+
+    expect(getByTestId('list-item-index')).toBeTruthy();
+    expect(getByTestId('list-item-index').props.children).toBeTruthy();
+  });
+
+  test('should not render the index badge when leading is provided', () => {
+    const { queryByTestId } = render(
+      <ListItem
+        index={3}
+        title="Title"
+        leading={<Checkbox checked={false} />}
+      />,
+    );
+
+    expect(queryByTestId('list-item-index')).toBeNull();
+  });
+
+  test('should render a divider when divider is set', () => {
+    const { getByTestId } = render(<ListItem divider title="Title" />);
+    const style = StyleSheet.flatten(
+      getByTestId('list-item-divider').props.style,
+    );
+
+    expect(style.height).toBe(1);
+    expect(style.backgroundColor).toBe(theme.colors.neutralLightest);
+  });
+
+  test('should use the Figma divider color for the divider variant', () => {
+    const { getByTestId } = render(
+      <ListItem variant="divider" title="Title" />,
+    );
+    const style = StyleSheet.flatten(
+      getByTestId('list-item-divider').props.style,
+    );
+
+    expect(style.backgroundColor).toBe(theme.colors.borderColor);
+  });
+
+  test('should not render a divider by default', () => {
+    const { queryByTestId } = render(<ListItem title="Title" />);
+
+    expect(queryByTestId('list-item-divider')).toBeNull();
+  });
+
+  test('should apply the border variant independently from selection', () => {
+    const { getByTestId } = render(<ListItem variant="border" title="Title" />);
+    const style = StyleSheet.flatten(getByTestId('list-item').props.style);
+
+    expect(style.borderWidth).toBe(1);
+    expect(style.borderColor).toBe(theme.colors.borderColor);
+    expect(style.borderRadius).toBe(theme.borderRadii.l);
+  });
+
+  test('should apply the box variant radius without a border', () => {
+    const { getByTestId } = render(<ListItem variant="box" title="Title" />);
+    const style = StyleSheet.flatten(getByTestId('list-item').props.style);
+
+    expect(style.borderWidth).toBeUndefined();
+    expect(style.borderRadius).toBe(theme.borderRadii.l);
+  });
+
+  test('should apply pressed background while the body is pressed', () => {
+    const { getByTestId } = render(
+      <ListItem title="Title" onPress={jest.fn()} />,
+    );
+    const body = getByTestId('list-item-body-pressable');
+
+    fireEvent(body, 'pressIn');
+
+    expect(
+      StyleSheet.flatten(getByTestId('list-item').props.style).backgroundColor,
+    ).toBe(theme.colors.neutralLightest);
+
+    fireEvent(body, 'pressOut');
+
+    expect(
+      StyleSheet.flatten(getByTestId('list-item').props.style).backgroundColor,
+    ).toBe(theme.colors.neutralFull);
+  });
+
+  test('should apply custom surface and spacing overrides', () => {
+    const { getByTestId } = render(
+      <ListItem
+        title="Title"
+        selected
+        selectedBackgroundColor="featuredContrast"
+        borderWidth={1}
+        borderColor="featuredKey"
+        borderRadius="l"
+        padding="s"
+        gap="2xs"
+      />,
+    );
+    const style = StyleSheet.flatten(getByTestId('list-item').props.style);
+    const rowStyle = StyleSheet.flatten(
+      getByTestId('list-item-row').props.style,
+    );
+
+    expect(style).toEqual(
+      expect.objectContaining({
+        backgroundColor: theme.colors.featuredContrast,
+        borderWidth: 1,
+        borderColor: theme.colors.featuredKey,
+        borderRadius: theme.borderRadii.l,
+        padding: theme.spacing.s,
+        gap: theme.spacing['2xs'],
+      }),
+    );
+    expect(rowStyle.gap).toBe(theme.spacing['2xs']);
+  });
+
+  test('should apply selected border and radius overrides for featured cards', () => {
+    const { getByTestId } = render(
+      <ListItem
+        selected
+        variant="border"
+        selectedBackgroundColor="featuredContrast"
+        borderColor="featuredKey"
+        title="Title"
+      />,
+    );
+    const style = StyleSheet.flatten(getByTestId('list-item').props.style);
+
+    expect(style.backgroundColor).toBe(theme.colors.featuredContrast);
+    expect(style.borderWidth).toBe(1);
+    expect(style.borderColor).toBe(theme.colors.featuredKey);
+    expect(style.borderRadius).toBe(theme.borderRadii.l);
+  });
+
+  test('should keep the border visible when not selected for card patterns', () => {
+    const { getByTestId } = render(<ListItem variant="border" title="Title" />);
+    const style = StyleSheet.flatten(getByTestId('list-item').props.style);
+
+    expect(style.borderWidth).toBe(1);
+    expect(style.borderColor).toBe(theme.colors.borderColor);
+  });
+
+  test('should center leading radio controls with multi-line content', () => {
+    const { getByTestId } = render(
+      <ListItem
+        contentAlign="center"
+        leading={<RadioButton selected={false} onPress={jest.fn()} />}
+        title="Title"
+      />,
+    );
+
+    expect(
+      StyleSheet.flatten(getByTestId('list-item-row').props.style).alignItems,
+    ).toBe('center');
+    expect(
+      StyleSheet.flatten(getByTestId('list-item-leading').props.style)
+        .alignSelf,
+    ).toBe('center');
+  });
+
+  test('should render topContent and wrap the badges row', () => {
+    const { getByTestId } = render(
+      <ListItem
+        title="Title"
+        topContent={<Badge text="Önerilen" variant="ai" />}
+        badges={
+          <>
+            <Badge text="Buybox: 1" />
+            <Badge text="Mikro İhracat" />
+          </>
+        }
+      />,
+    );
+
+    expect(getByTestId('list-item-top-content')).toBeTruthy();
+    expect(
+      StyleSheet.flatten(getByTestId('list-item-badges').props.style).flexWrap,
+    ).toBe('wrap');
+  });
+
+  test('should render custom trailing without forcing it into the action box', () => {
+    const { getByTestId } = render(
+      <ListItem title="Title" trailing={<Badge text="Custom" />} />,
+    );
+    const trailingStyle = StyleSheet.flatten(
+      getByTestId('list-item-trailing').props.style,
+    );
+
+    expect(trailingStyle.width).toBeUndefined();
+    expect(trailingStyle.height).toBeUndefined();
+  });
+
+  test('should let accessibility props override generated labels and state', () => {
+    const { getByTestId } = render(
+      <ListItem
+        title="Title"
+        accessibilityLabel="Sipariş satırı"
+        accessibilityHint="Detayı açar"
+        accessibilityState={{ checked: true }}
+      />,
+    );
+    const item = getByTestId('list-item');
+
+    expect(item.props.accessibilityLabel).toBe('Sipariş satırı');
+    expect(item.props.accessibilityHint).toBe('Detayı açar');
+    expect(item.props.accessibilityState).toEqual({
+      selected: false,
+      disabled: false,
+      checked: true,
+    });
+  });
+
   test('should not render image zone when image is not provided', () => {
     const { queryByTestId } = render(<ListItem title="Title" />);
 
@@ -69,6 +405,71 @@ describe('ListItem', () => {
 
     expect(getByTestId('list-item-image-badge')).toBeTruthy();
     expect(getByTestId('list-item-image-badge-text').props.children).toBe('2');
+  });
+
+  test('should place the imageBadge at the Figma position for medium images', () => {
+    const { getByTestId } = render(
+      <ListItem title="Title" image={SAMPLE_IMAGE} imageBadge={2} />,
+    );
+
+    expect(
+      StyleSheet.flatten(getByTestId('list-item-image-badge').props.style),
+    ).toEqual(
+      expect.objectContaining({
+        left: 31,
+        top: -3,
+        width: 20,
+        height: 20,
+      }),
+    );
+  });
+
+  test('should render small and large image sizes with their Figma badges', () => {
+    const { getByTestId, rerender } = render(
+      <ListItem
+        title="Title"
+        image={SAMPLE_IMAGE}
+        imageBadge={2}
+        imageSize="small"
+      />,
+    );
+
+    expect(
+      StyleSheet.flatten(getByTestId('list-item-image-box').props.style),
+    ).toEqual(expect.objectContaining({ width: 32, height: 48 }));
+    expect(
+      StyleSheet.flatten(getByTestId('list-item-image-badge').props.style),
+    ).toEqual(
+      expect.objectContaining({
+        left: 15,
+        top: -3,
+        width: 20,
+        height: 20,
+      }),
+    );
+
+    rerender(
+      <ListItem
+        title="Title"
+        image={SAMPLE_IMAGE}
+        imageBadge={2}
+        imageSize="large"
+      />,
+    );
+
+    expect(
+      StyleSheet.flatten(getByTestId('list-item-image-box').props.style),
+    ).toEqual(expect.objectContaining({ width: 80, height: 120 }));
+    expect(
+      StyleSheet.flatten(getByTestId('list-item-image-badge').props.style),
+    ).toEqual(
+      expect.objectContaining({
+        left: 55,
+        top: -5,
+        width: 30,
+        height: 30,
+      }),
+    );
   });
 
   test('should not render imageBadge when omitted', () => {

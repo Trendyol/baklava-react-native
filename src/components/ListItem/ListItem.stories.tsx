@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import Box from '../Box/Box';
 import Text from '../Text/Text';
 import Badge from '../Badge/Badge';
+import Button from '../Button/Button';
 import Checkbox from '../Checkbox/Checkbox';
 import Icon from '../Icon/Icon';
 import RadioButton from '../RadioButton/RadioButton';
@@ -154,7 +155,12 @@ const ListItemMeta: Meta<typeof ListItem> = {
   component: ListItem,
   argTypes: {
     selected: { control: 'boolean' },
+    bordered: { control: 'boolean' },
     disabled: { control: 'boolean' },
+    variant: {
+      options: ['default', 'divider', 'box', 'border'],
+      control: { type: 'radio' },
+    },
     collapsible: { control: 'boolean' },
     defaultExpanded: { control: 'boolean' },
     showActionButton: { control: 'boolean' },
@@ -168,7 +174,25 @@ const ListItemMeta: Meta<typeof ListItem> = {
     },
     image: { control: 'text' },
     imageBadge: { control: 'text' },
+    imageSize: {
+      options: ['small', 'medium', 'large'],
+      control: { type: 'radio' },
+    },
     title: { control: 'text' },
+    backgroundColor: { control: 'color' },
+    selectedBackgroundColor: { control: 'color' },
+    pressedBackgroundColor: { control: 'color' },
+    borderColor: { control: 'color' },
+    padding: { control: 'text' },
+    gap: { control: 'text' },
+    contentAlign: {
+      options: ['flex-start', 'center'],
+      control: { type: 'radio' },
+    },
+    leadingAlign: {
+      options: ['flex-start', 'center'],
+      control: { type: 'radio' },
+    },
     expandLabel: { control: 'text' },
     collapseLabel: { control: 'text' },
     onActionPress: { action: 'onActionPress' },
@@ -180,6 +204,9 @@ const ListItemMeta: Meta<typeof ListItem> = {
     title: 'Product Title',
     selected: false,
     disabled: false,
+    variant: 'default',
+    bordered: false,
+    imageSize: 'medium',
     collapsible: false,
     showActionButton: true,
     collapseButtonVariant: 'filled',
@@ -316,6 +343,13 @@ export const WithFooter: Story = {
 export const PlaceholderSlots: Story = {
   render: () => {
     const [expanded, setExpanded] = useState(true);
+    const [checkedIds, setCheckedIds] = useState<string[]>([]);
+
+    const isChecked = (id: string) => checkedIds.includes(id);
+    const toggle = (id: string) =>
+      setCheckedIds(prev =>
+        prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id],
+      );
 
     return (
       <>
@@ -328,7 +362,12 @@ export const PlaceholderSlots: Story = {
         </Text>
         <Box px="m" py="2xs" backgroundColor="neutralLightest" gap="m">
           <ListItem
-            leading={<Checkbox checked={false} />}
+            leading={
+              <Checkbox
+                checked={isChecked('slot-1')}
+                onPress={() => toggle('slot-1')}
+              />
+            }
             image={SAMPLE_IMAGE}
             title="Lorem Ipsum Dolor Sit Amet Consectetur Netus Orci Odio"
             showActionButton
@@ -349,7 +388,12 @@ export const PlaceholderSlots: Story = {
           </ListItem>
 
           <ListItem
-            leading={<Checkbox checked={false} />}
+            leading={
+              <Checkbox
+                checked={isChecked('slot-2')}
+                onPress={() => toggle('slot-2')}
+              />
+            }
             image={SAMPLE_IMAGE}
             title="Lorem Ipsum Dolor Sit Amet Consectetur Netus Orci Odio"
             showActionButton
@@ -362,7 +406,12 @@ export const PlaceholderSlots: Story = {
           </ListItem>
 
           <ListItem
-            leading={<Checkbox checked={false} />}
+            leading={
+              <Checkbox
+                checked={isChecked('slot-3')}
+                onPress={() => toggle('slot-3')}
+              />
+            }
             title="Lorem ipsum dolor sit amet consectetur."
             showActionButton
             collapsible
@@ -761,4 +810,455 @@ export const ExampleCompositions: Story = {
       </>
     );
   },
+};
+
+/**
+ * Leading alignment — a Checkbox / RadioButton can sit at the top or be
+ * centered vertically. Figma `List Item` uses `alignItems: center`, so a
+ * multi-line content keeps the control visually centered.
+ */
+export const LeadingAlignment: Story = {
+  name: 'Leading Alignment',
+  render: () => {
+    const [checkedIds, setCheckedIds] = useState<string[]>([]);
+
+    const isChecked = (id: string) => checkedIds.includes(id);
+    const toggle = (id: string) =>
+      setCheckedIds(prev =>
+        prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id],
+      );
+
+    return (
+      <>
+        <Text p="2xs" variant="subtitle01Bold">
+          Leading Alignment
+        </Text>
+        <Text px="m" pb="2xs" variant="body3" color="neutralDark">
+          contentAlign="flex-start" (default) vs contentAlign="center"
+        </Text>
+        <Box px="m" py="2xs" gap="m" backgroundColor="neutralLightest">
+          <ListItem
+            contentAlign="flex-start"
+            leading={
+              <Checkbox
+                checked={isChecked('start')}
+                onPress={() => toggle('start')}
+                testID="leading-align-checkbox-start"
+              />
+            }
+            title="Lorem Ipsum Dolor Sit Amet Consectetur Netus Orci Odio"
+            showActionButton>
+            <Text variant="body3" color="neutralDark">
+              contentAlign: flex-start — kontrol üstte kalır
+            </Text>
+          </ListItem>
+
+          <ListItem
+            contentAlign="center"
+            leading={
+              <Checkbox
+                checked={isChecked('center')}
+                onPress={() => toggle('center')}
+                testID="leading-align-checkbox-center"
+              />
+            }
+            title="Lorem Ipsum Dolor Sit Amet Consectetur Netus Orci Odio"
+            showActionButton>
+            <Text variant="body3" color="neutralDark">
+              contentAlign: center — kontrol dikeyde ortalanır
+            </Text>
+          </ListItem>
+
+          <ListItem
+            contentAlign="center"
+            leading={
+              <Checkbox
+                checked={isChecked('image')}
+                onPress={() => toggle('image')}
+                testID="leading-align-checkbox-image"
+              />
+            }
+            image={SAMPLE_IMAGE}
+            title="Center + image"
+            showActionButton>
+            <DetailLines
+              items={[
+                { label: 'Detail', value: '99999' },
+                { label: 'Detail', value: '99999' },
+              ]}
+            />
+          </ListItem>
+        </Box>
+      </>
+    );
+  },
+};
+
+/**
+ * Selected row outline — Figma examples show the selected row as
+ * `primaryContrast` background with a 1 px `primaryKey` border and a 6 px radius.
+ * `bordered` is opt-in, so existing usages keep the plain highlighted row.
+ */
+export const SelectedBordered: Story = {
+  name: 'Selected Border',
+  render: () => {
+    const [selectedIds, setSelectedIds] = useState<string[]>(['outline']);
+
+    const isSelected = (id: string) => selectedIds.includes(id);
+    const toggle = (id: string) =>
+      setSelectedIds(prev =>
+        prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id],
+      );
+
+    return (
+      <>
+        <Text p="2xs" variant="subtitle01Bold">
+          Selected Row
+        </Text>
+        <Text px="m" pb="2xs" variant="body3" color="neutralDark">
+          selected only vs selected + bordered (Figma outline). Tap a checkbox
+          to toggle the row.
+        </Text>
+        <Box px="m" py="2xs" gap="m" backgroundColor="neutralLightest">
+          <ListItem
+            selected={isSelected('plain')}
+            leading={
+              <Checkbox
+                checked={isSelected('plain')}
+                onPress={() => toggle('plain')}
+                testID="selected-checkbox-plain"
+              />
+            }
+            image={SAMPLE_IMAGE}
+            title="Selected — background only"
+            showActionButton>
+            <Text variant="body3" color="neutralDark">
+              selected: true
+            </Text>
+          </ListItem>
+
+          <ListItem
+            selected={isSelected('outline')}
+            bordered
+            leading={
+              <Checkbox
+                checked={isSelected('outline')}
+                onPress={() => toggle('outline')}
+                testID="selected-checkbox-outline"
+              />
+            }
+            image={SAMPLE_IMAGE}
+            title="Selected — Figma outline"
+            showActionButton>
+            <Text variant="body3" color="neutralDark">
+              selected + bordered
+            </Text>
+          </ListItem>
+
+          <ListItem
+            selected={isSelected('noimage')}
+            bordered
+            leading={
+              <Checkbox
+                checked={isSelected('noimage')}
+                onPress={() => toggle('noimage')}
+                testID="selected-checkbox-noimage"
+              />
+            }
+            title="Selected — outline without image"
+            showActionButton
+          />
+        </Box>
+      </>
+    );
+  },
+};
+
+/**
+ * B group — Figma `List Item` extras: badges row, sorted index badge and the
+ * divider between rows.
+ */
+export const BadgesAndExtras: Story = {
+  name: 'Badges, Index & Divider',
+  render: () => {
+    const [checked, setChecked] = useState(false);
+
+    return (
+      <>
+        <Text p="2xs" variant="subtitle01Bold">
+          Badges, Index & Divider
+        </Text>
+        <Text px="m" pb="2xs" variant="body3" color="neutralDark">
+          badges · index (Product_Sorted) · divider
+        </Text>
+        <Box px="m" py="2xs" gap="m" backgroundColor="neutralLightest">
+          <ListItem
+            leading={
+              <Checkbox
+                checked={checked}
+                onPress={() => setChecked(prev => !prev)}
+                testID="badges-checkbox"
+              />
+            }
+            image={SAMPLE_IMAGE}
+            title="Lorem Ipsum Dolor Sit Amet"
+            badges={
+              <>
+                <Badge text="Buybox: 2" icon="award" size="small" />
+                <Badge
+                  text="Waiting"
+                  icon="clock"
+                  size="small"
+                  backgroundColor="primaryContrast"
+                  color="primaryKey"
+                />
+                <Badge variant="ai" text="Önerilen" size="small" />
+              </>
+            }
+            showActionButton>
+            <Text variant="body3" color="neutralDark">
+              Detail: 99999
+            </Text>
+          </ListItem>
+
+          <ListItem
+            index={1}
+            image={SAMPLE_IMAGE}
+            title="Sorted row (index badge)"
+            showActionButton
+          />
+
+          <ListItem
+            divider
+            image={SAMPLE_IMAGE}
+            title="With divider"
+            showActionButton
+          />
+        </Box>
+      </>
+    );
+  },
+};
+
+/**
+ * Figma `List_Item` / `Basic_List_Item` surface variants.
+ * These map to the override layer that Code Connect snippets do not carry.
+ */
+export const SurfaceVariants: Story = {
+  name: 'Border, Radius & Background',
+  render: () => (
+    <>
+      <Text p="2xs" variant="subtitle01Bold">
+        Surface Variants
+      </Text>
+      <Text px="m" pb="2xs" variant="body3" color="neutralDark">
+        Figma Variant: Default / Divider / Box / Border
+      </Text>
+      <Box px="m" py="2xs" gap="m" backgroundColor="neutralLightest">
+        <ListItem variant="default" title="Default" showActionButton>
+          <Text variant="body3" color="neutralDark">
+            Plain row
+          </Text>
+        </ListItem>
+        <ListItem variant="divider" title="Divider" showActionButton>
+          <Text variant="body3" color="neutralDark">
+            1 px bottom divider
+          </Text>
+        </ListItem>
+        <ListItem variant="box" title="Box" showActionButton>
+          <Text variant="body3" color="neutralDark">
+            8 px radius, no border
+          </Text>
+        </ListItem>
+        <ListItem variant="border" title="Border" showActionButton>
+          <Text variant="body3" color="neutralDark">
+            1 px border + 8 px radius
+          </Text>
+        </ListItem>
+        <ListItem
+          variant="default"
+          backgroundColor="featuredContrast"
+          borderRadius="l"
+          title="Custom background + radius"
+          showActionButton>
+          <Text variant="body3" color="neutralDark">
+            backgroundColor + borderRadius
+          </Text>
+        </ListItem>
+        <ListItem
+          variant="border"
+          backgroundColor="featuredContrast"
+          borderColor="featuredKey"
+          title="Custom background + border + radius"
+          showActionButton>
+          <Text variant="body3" color="neutralDark">
+            backgroundColor + borderColor + variant
+          </Text>
+        </ListItem>
+      </Box>
+    </>
+  ),
+};
+
+/**
+ * Card states: selected, passive and featured/purple selections.
+ * `leadingAlign` keeps the radio control centered for multi-line content.
+ */
+export const CardStates: Story = {
+  name: 'Card States',
+  render: () => {
+    const [selectedId, setSelectedId] = useState<string>('orange');
+    const [passiveSelected, setPassiveSelected] = useState(false);
+    const [featuredSelected, setFeaturedSelected] = useState(true);
+
+    const cards = [
+      { id: 'orange', title: 'Tüm Müşteriler' },
+      { id: 'purple', title: 'Üründen Kazan' },
+    ];
+
+    return (
+      <>
+        <Text p="2xs" variant="subtitle01Bold">
+          Card States
+        </Text>
+        <Text px="m" pb="2xs" variant="body3" color="neutralDark">
+          selected · passive border · featured/purple selection
+        </Text>
+        <Box px="m" py="2xs" gap="m" backgroundColor="neutralLightest">
+          {cards.map(card => {
+            const selected = selectedId === card.id;
+            const featured = card.id === 'purple';
+            return (
+              <ListItem
+                key={card.id}
+                variant="border"
+                selected={selected}
+                selectedBackgroundColor={
+                  featured ? 'featuredContrast' : 'primaryContrast'
+                }
+                borderColor={selected && featured ? 'featuredKey' : undefined}
+                contentAlign="center"
+                onPress={() => setSelectedId(card.id)}
+                leading={
+                  <RadioButton
+                    selected={selected}
+                    onPress={() => setSelectedId(card.id)}
+                  />
+                }
+                title={card.title}>
+                <Text variant="body3" color="neutralDark">
+                  Radio control stays vertically centered
+                </Text>
+              </ListItem>
+            );
+          })}
+
+          <ListItem
+            variant="border"
+            selected={passiveSelected}
+            contentAlign="center"
+            onPress={() => setPassiveSelected(prev => !prev)}
+            leading={
+              <Checkbox
+                checked={passiveSelected}
+                onPress={() => setPassiveSelected(prev => !prev)}
+              />
+            }
+            title="Pasif / unselected border">
+            <Text variant="body3" color="neutralDark">
+              Border remains visible when not selected
+            </Text>
+          </ListItem>
+
+          <ListItem
+            variant="border"
+            selected={featuredSelected}
+            selectedBackgroundColor="featuredContrast"
+            borderColor="featuredKey"
+            contentAlign="center"
+            onPress={() => setFeaturedSelected(prev => !prev)}
+            leading={
+              <RadioButton
+                selected={featuredSelected}
+                onPress={() => setFeaturedSelected(prev => !prev)}
+              />
+            }
+            title="Featured / purple selection">
+            <Text variant="body3" color="neutralDark">
+              Mor seçili kart
+            </Text>
+          </ListItem>
+        </Box>
+      </>
+    );
+  },
+};
+
+/**
+ * Image sizes + top content / badge group / free trailing areas from the new
+ * Figma List_Item structure.
+ */
+export const ImageAndContentSlots: Story = {
+  name: 'Image Sizes & Content Slots',
+  render: () => (
+    <>
+      <Text p="2xs" variant="subtitle01Bold">
+        Image Sizes & Content Slots
+      </Text>
+      <Box px="m" py="2xs" gap="m" backgroundColor="neutralLightest">
+        <ListItem
+          image={SAMPLE_IMAGE}
+          imageSize="small"
+          imageBadge={1}
+          title="Small 32×48"
+          showActionButton
+        />
+        <ListItem
+          image={SAMPLE_IMAGE}
+          imageSize="medium"
+          imageBadge={2}
+          title="Medium 48×72"
+          showActionButton
+        />
+        <ListItem
+          image={SAMPLE_IMAGE}
+          imageSize="large"
+          imageBadge={3}
+          title="Large 80×120"
+          showActionButton
+        />
+
+        <ListItem
+          variant="border"
+          image={SAMPLE_IMAGE}
+          title="Top content + badge group"
+          topContent={
+            <>
+              <Badge variant="ai" text="Önerilen" size="small" />
+              <Badge text="Buybox: 1" size="small" />
+              <Badge text="Mikro İhracat" size="small" />
+            </>
+          }
+          badges={
+            <>
+              <Badge text="Devam Ediyor" size="small" />
+              <Badge text="Buybox: 2" icon="award" size="small" />
+            </>
+          }
+          trailing={
+            <Button
+              size="s"
+              kind="neutral"
+              variant="tertiary"
+              icon="arrow_right"
+              onPress={() => undefined}
+            />
+          }>
+          <Text variant="body3" color="neutralDark">
+            Badges wrap when they do not fit on one line
+          </Text>
+        </ListItem>
+      </Box>
+    </>
+  ),
 };
