@@ -1550,6 +1550,8 @@ describe('DatePicker', () => {
       // then
       expect(queryByTestId1('datepicker-clear')).toBeNull();
       expect(queryByTestId2('datepicker-clear')).toBeNull();
+      expect(queryByTestId1('datepicker-calendar-icon')).toBeNull();
+      expect(queryByTestId2('datepicker-calendar-icon')).toBeNull();
     });
 
     test('should render clear button when value is provided and clear value when pressed', () => {
@@ -1561,12 +1563,31 @@ describe('DatePicker', () => {
 
       // then
       expect(getByTestId('datepicker-clear')).toBeTruthy();
+      expect(getByTestId('datepicker-calendar-icon')).toBeTruthy();
 
       // when
       fireEvent.press(getByTestId('datepicker-clear'));
 
       // then
       expect(onChange).toHaveBeenCalledWith('');
+    });
+
+    test('should render helper text only when a value is selected', () => {
+      const { queryByText, rerender } = render(
+        <DatePicker {...defaultProps} value={null} helpText="Helper text" />,
+      );
+
+      expect(queryByText('Helper text')).toBeNull();
+
+      rerender(
+        <DatePicker
+          {...defaultProps}
+          value="2025-01-15"
+          helpText="Helper text"
+        />,
+      );
+
+      expect(queryByText('Helper text')).toBeTruthy();
     });
 
     test('should render DatePicker with clear button correctly', () => {

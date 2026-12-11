@@ -270,7 +270,7 @@ const Input = forwardRef<TextInputHandles, InputProps>(
           borderRadius={'m'}
           borderColor={borderColor}
           backgroundColor={disabled ? 'neutralLightest' : 'neutralFull'}
-          px="m"
+          px={size === 'small' ? 'xs' : 'm'}
           zIndex="layer_0"
           accessibilityLabel={`${testID}-box`}
           testID={`${testID}-box`}>

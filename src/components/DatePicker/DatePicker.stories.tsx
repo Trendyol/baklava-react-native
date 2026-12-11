@@ -18,6 +18,10 @@ const DatePickerMeta: Meta<typeof DatePicker> = {
       control: { type: 'text' },
       description: 'Input label text',
     },
+    helpText: {
+      control: { type: 'text' },
+      description: 'Helper text shown after a date is selected',
+    },
     maxYear: {
       control: { type: 'number' },
       description: 'Maximum year',
@@ -96,6 +100,27 @@ export const Basic: Story = {
           testID="datepicker"
           value={value}
           onChange={setValue}
+        />
+      </Box>
+    );
+  },
+};
+
+export const WithHelperText: Story = {
+  render: args => {
+    const [value, setValue] = React.useState<string | null>(null);
+
+    return (
+      <Box p="2xs">
+        <Text p="2xs" variant="subtitle01Bold">
+          DatePicker with Helper Text
+        </Text>
+        <DatePicker
+          {...args}
+          testID="datepicker-with-helper-text"
+          value={value}
+          onChange={setValue}
+          helpText="You can change your selection later."
         />
       </Box>
     );

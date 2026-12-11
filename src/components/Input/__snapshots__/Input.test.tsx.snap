@@ -1204,7 +1204,7 @@ exports[`Input should render input with small size correctly 1`] = `
           "borderRadius": 6,
           "borderWidth": 1,
           "flexDirection": "row",
-          "paddingHorizontal": 16,
+          "paddingHorizontal": 12,
           "zIndex": 0,
         },
       ]
