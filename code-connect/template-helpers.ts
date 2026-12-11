@@ -1,4 +1,9 @@
-import type { InstanceHandle, LayerHandle, SelectorOptions } from 'figma';
+import type {
+  InstanceHandle,
+  LayerHandle,
+  SelectorOptions,
+  SlotResult,
+} from 'figma';
 
 /**
  * Reads the text content of a layer inside a Code Connect template.
@@ -31,3 +36,16 @@ export const getEnum = <O extends Record<string, unknown>>(
   options: O,
 ): O[keyof O] | undefined =>
   node?.type === 'INSTANCE' ? node.getEnum(propName, options) : undefined;
+
+/**
+ * Returns whether a Code Connect slot contains renderable content.
+ *
+ * Figma returns an `ERROR` section for missing or unavailable slot content and
+ * a bare `SLOT` section for an empty placeholder. Neither should leak into the
+ * generated snippet (for example as `{/* ... cannot be rendered *\/}`).
+ */
+export const hasSlotContent = (
+  slot: SlotResult | undefined,
+): slot is SlotResult =>
+  slot != null &&
+  slot.some(section => section.type !== 'ERROR' && section.type !== 'SLOT');

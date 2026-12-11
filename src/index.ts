@@ -49,6 +49,8 @@ export type {
   ListItemCollapseButtonVariant,
   ListItemCollapseButtonVisibility,
   ListItemImageSize,
+  ListItemMessageType,
+  ListItemType,
   ListItemVariant,
 } from './components/ListItem/types';
 export type { TooltipRef } from './components/Tooltip/types';

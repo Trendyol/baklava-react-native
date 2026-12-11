@@ -8,6 +8,10 @@ export type ListItemCollapseButtonVisibility = 'always' | 'expanded';
 
 export type ListItemVariant = 'default' | 'divider' | 'box' | 'border';
 
+export type ListItemType = 'product' | 'basic';
+
+export type ListItemMessageType = 'info' | 'success' | 'warning' | 'danger';
+
 export type ListItemImageSize = 'small' | 'medium' | 'large';
 
 export type ListItemProps = {
@@ -41,6 +45,32 @@ export type ListItemProps = {
   imageSize?: ListItemImageSize;
   /** Image press (e.g. open preview); Modal is consumer-owned */
   onImagePress?: () => void;
+
+  /**
+   * Surface layout from Figma `List_Item` → `Type`.
+   *
+   * - `product`: image + content + trailing (vertical sections: top content,
+   *   badges, content, footer)
+   * - `basic`: heading / description columns with an optional opposite column
+   *   (Figma `Oppsite Content`)
+   *
+   * @default 'product'
+   */
+  type?: ListItemType;
+  /**
+   * Opposite column content for `type="basic"` (Figma `Right Colums`).
+   * Rendered at the end of the row, right aligned.
+   */
+  oppositeContent?: ReactNode;
+  /**
+   * Full-width inline message (Figma `_List_Item/Message_`).
+   * Rendered above the row with the type-specific background and icon.
+   */
+  message?: string;
+  /** Visual style of the inline message. @default 'info' */
+  messageType?: ListItemMessageType;
+  /** Hide the leading icon of the inline message. @default false */
+  hideMessageIcon?: boolean;
 
   /**
    * Surface variant from Figma `List_Item` / `Basic_List_Item`.
