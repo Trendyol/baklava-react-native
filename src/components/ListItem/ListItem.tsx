@@ -5,7 +5,14 @@ import Text from '../Text/Text';
 import Image from '../Image/Image';
 import Icon from '../Icon/Icon';
 import type { TextVariants } from '../Text/Text';
-import { ListItemImageSize, ListItemProps, ListItemVariant } from './types';
+import type { IconNameType } from '../Icon/types';
+import type { BoxProps } from '../Box/Box';
+import {
+  ListItemImageSize,
+  ListItemMessageType,
+  ListItemProps,
+  ListItemVariant,
+} from './types';
 
 const IMAGE_SIZES: Record<
   ListItemImageSize,
@@ -45,6 +52,36 @@ const IMAGE_RADIUS = 4;
 const DEFAULT_EXPAND_LABEL = 'Show More';
 const DEFAULT_COLLAPSE_LABEL = 'Collapse';
 
+const MESSAGE_STYLES: Record<
+  ListItemMessageType,
+  {
+    backgroundColor: BoxProps['backgroundColor'];
+    color: BoxProps['backgroundColor'];
+    icon: IconNameType;
+  }
+> = {
+  info: {
+    backgroundColor: 'infoContrast',
+    color: 'infoKey',
+    icon: 'info',
+  },
+  success: {
+    backgroundColor: 'successContrast',
+    color: 'successKey',
+    icon: 'check-fill',
+  },
+  warning: {
+    backgroundColor: 'warningContrast',
+    color: 'warningKey',
+    icon: 'warning',
+  },
+  danger: {
+    backgroundColor: 'dangerContrast',
+    color: 'dangerKey',
+    icon: 'alert',
+  },
+};
+
 const ListItem = ({
   leading,
   children,
@@ -58,6 +95,11 @@ const ListItem = ({
   onImagePress,
   variant = 'default',
   selected = false,
+  type = 'product',
+  oppositeContent,
+  message,
+  messageType = 'info',
+  hideMessageIcon = false,
   bordered = false,
   divider = false,
   onPress,
@@ -282,6 +324,46 @@ const ListItem = ({
     </Box>
   );
 
+  const oppositeColumn =
+    oppositeContent != null ? (
+      <Box
+        gap="2xs"
+        alignItems="flex-end"
+        testID={`${testID}-opposite`}
+        accessibilityLabel={`${testID}-opposite`}>
+        {oppositeContent}
+      </Box>
+    ) : null;
+
+  const messageNode =
+    message != null && message !== '' ? (
+      <Box
+        flexDirection="row"
+        alignItems="center"
+        gap="2xs"
+        backgroundColor={MESSAGE_STYLES[messageType].backgroundColor}
+        borderRadius="xs"
+        paddingHorizontal="m"
+        paddingVertical="3xs"
+        testID={`${testID}-message`}
+        accessibilityLabel={`${testID}-message`}>
+        {hideMessageIcon ? null : (
+          <Icon
+            name={MESSAGE_STYLES[messageType].icon}
+            size="s"
+            color={MESSAGE_STYLES[messageType].color}
+            testID={`${testID}-message-icon`}
+          />
+        )}
+        <Text
+          variant="body3"
+          color="neutralDarker"
+          testID={`${testID}-message-text`}>
+          {message}
+        </Text>
+      </Box>
+    ) : null;
+
   const showDivider = divider || (variant as ListItemVariant) === 'divider';
   const isBorderVariant = variant === 'border';
   const isLegacyBordered = bordered && selected;
@@ -334,6 +416,8 @@ const ListItem = ({
       padding={padding}
       gap={gap}
       accessibilityState={{ selected, disabled, ...accessibilityState }}>
+      {messageNode}
+
       {topContent != null ? (
         <Box
           flexDirection="row"
@@ -347,7 +431,7 @@ const ListItem = ({
 
       <Box
         flexDirection="row"
-        alignItems={contentAlign}
+        alignItems={type === 'basic' ? 'center' : contentAlign}
         gap={gap}
         testID={`${testID}-row`}>
         {leading != null ? (
@@ -391,6 +475,8 @@ const ListItem = ({
         ) : (
           contentColumn
         )}
+
+        {oppositeColumn}
 
         {showTrailing ? (
           hasActionPress ? (
