@@ -6,9 +6,16 @@ import Box from '../Box/Box';
 import Icon from '../Icon/Icon';
 import { DatePickerProvider, useDatePickerContext } from './DatePickerContext';
 import { VariantProps } from '@ergenekonyigit/restyle';
-import { Theme } from '../../theme';
+import theme, { Theme } from '../../theme';
 import { getDateFromString } from './utils';
 import { DEFAULT_DATE_FORMAT } from './constants';
+
+/**
+ * Ikon kutusu yalnızca input alanını kaplamalı. Input'un dikey boşluğu ile
+ * sabit label yüksekliği, kutunun üst konumunu belirler.
+ */
+const FIXED_LABEL_HEIGHT = theme.textVariants.subtitle04Medium.lineHeight;
+const FIXED_LABEL_MARGIN_BOTTOM = theme.spacing['3xs'];
 
 interface DatePickerProps {
   nameOfWeekdays: string[];
@@ -26,6 +33,7 @@ interface DatePickerProps {
   onChange: (date: string) => void;
   size?: VariantProps<Theme, 'inputSizeVariants'>['variant'];
   label?: string;
+  helpText?: string;
   multiple?: boolean;
   format?: string;
   disableMonths?: number[];
@@ -39,12 +47,14 @@ interface DatePickerContentProps {
   placeholder?: string;
   size?: VariantProps<Theme, 'inputSizeVariants'>['variant'];
   label?: string;
+  helpText?: string;
   multiple?: boolean;
   format?: string;
 }
 
 const DatePickerContent = React.memo<DatePickerContentProps>(props => {
   const { handleOpen, testID, value, onChangeProp } = useDatePickerContext();
+  const inputSize = props.size ?? 'large';
 
   const handleClear = React.useCallback(() => {
     onChangeProp('');
@@ -63,6 +73,7 @@ const DatePickerContent = React.memo<DatePickerContentProps>(props => {
           size={props.size}
           labelFixed={true}
           label={props.label}
+          helpText={value ? props.helpText : undefined}
         />
         <TouchableOpacity
           style={styles.touchableOpacity}
@@ -71,27 +82,44 @@ const DatePickerContent = React.memo<DatePickerContentProps>(props => {
           testID={`${testID}-touchable`}
           accessibilityLabel={`${testID}-touchable`}
         />
-        <Box style={styles.rightIconsContainer}>
-          {value && (
-            <>
-              <TouchableOpacity
-                style={styles.clearButton}
-                onPress={handleClear}
-                testID={`${testID}-clear`}>
-                <Icon name="close" size="xs" color="neutralDarker" />
-              </TouchableOpacity>
-              <Box
-                width={1}
-                height={16}
-                backgroundColor="neutralLighter"
-                marginHorizontal="2xs"
+        {value && (
+          <Box
+            testID={`${testID}-right-icons`}
+            style={[
+              styles.rightIconsContainer,
+              {
+                height: theme.inputSizeVariants[inputSize].height,
+                right:
+                  inputSize === 'small' ? theme.spacing.xs : theme.spacing.m,
+                top:
+                  theme.spacing['2xs'] +
+                  (props.label
+                    ? FIXED_LABEL_HEIGHT + FIXED_LABEL_MARGIN_BOTTOM
+                    : 0),
+              },
+            ]}>
+            <TouchableOpacity
+              style={styles.clearButton}
+              onPress={handleClear}
+              testID={`${testID}-clear`}>
+              <Icon name="close" size="s" color="neutralDarker" />
+            </TouchableOpacity>
+            <Box
+              width={1}
+              height={16}
+              backgroundColor="neutralLighter"
+              marginRight="2xs"
+            />
+            <Box style={styles.calendarIconContainer}>
+              <Icon
+                name="calendar"
+                size="s"
+                color="neutralDark"
+                testID={`${testID}-calendar-icon`}
               />
-            </>
-          )}
-          <Box style={styles.calendarIconContainer}>
-            <Icon name="calendar" size="xs" color="neutralLight" />
+            </Box>
           </Box>
-        </Box>
+        )}
       </Box>
       <CalendarWrapper
         closeButtonLabel={props.closeButtonLabel}
@@ -155,6 +183,7 @@ const DatePicker = React.memo<DatePickerProps>(props => {
         placeholder={props.placeholder}
         size={props.size}
         label={props.label}
+        helpText={props.helpText}
         multiple={props.multiple}
       />
     </DatePickerProvider>
@@ -175,21 +204,19 @@ const styles = StyleSheet.create({
     bottom: 0,
   },
   clearButton: {
+    width: 32,
+    height: 32,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 8,
+    marginRight: theme.spacing['3xs'],
   },
   rightIconsContainer: {
     position: 'absolute',
-    top: 0,
-    right: 0,
-    bottom: 0,
     flexDirection: 'row',
     alignItems: 'center',
   },
   calendarIconContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 16,
   },
 });

@@ -110,128 +110,6 @@ exports[`DatePicker Calendar navigation should handle month navigation with year
       }
       testID="datepicker-touchable"
     />
-    <View
-      accessible={false}
-      style={
-        [
-          {},
-          {
-            "alignItems": "center",
-            "bottom": 0,
-            "flexDirection": "row",
-            "position": "absolute",
-            "right": 0,
-            "top": 0,
-          },
-        ]
-      }
-    >
-      <View
-        accessible={false}
-        style={
-          [
-            {},
-            {
-              "alignItems": "center",
-              "justifyContent": "center",
-              "marginRight": 16,
-            },
-          ]
-        }
-      >
-        <RNSVGSvgView
-          accessibilityLabel="icon"
-          align="xMidYMid"
-          bbHeight={14}
-          bbWidth={14}
-          fill="#95A1B5"
-          focusable={false}
-          height={14}
-          meetOrSlice={0}
-          minX={0}
-          minY={0}
-          style={
-            [
-              {
-                "backgroundColor": "transparent",
-                "borderWidth": 0,
-              },
-              {
-                "flex": 0,
-                "height": 14,
-                "width": 14,
-              },
-            ]
-          }
-          testID="icon"
-          title="calendar"
-          vbHeight={24}
-          vbWidth={24}
-          width={14}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <RNSVGGroup
-            fill={
-              {
-                "payload": 4287996341,
-                "type": 0,
-              }
-            }
-            propList={
-              [
-                "fill",
-              ]
-            }
-          >
-            <RNSVGPath
-              d="M18 2v2M6 2v2"
-              fill={
-                {
-                  "payload": 4278190080,
-                  "type": 0,
-                }
-              }
-              propList={
-                [
-                  "stroke",
-                  "strokeWidth",
-                  "strokeLinecap",
-                  "strokeLinejoin",
-                  "strokeMiterlimit",
-                ]
-              }
-              stroke={
-                {
-                  "payload": 4287996341,
-                  "type": 0,
-                }
-              }
-              strokeLinecap={1}
-              strokeLinejoin={1}
-              strokeMiterlimit={10}
-              strokeWidth={3}
-            />
-            <RNSVGPath
-              clipRule={0}
-              d="M4 3a4 4 0 0 0-4 4v13a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4H4Zm0 2.864a1 1 0 0 0-1 1v3.772h18V6.864a1 1 0 0 0-1-1H4Z"
-              fill={
-                {
-                  "payload": 4287996341,
-                  "type": 0,
-                }
-              }
-              fillRule={0}
-              propList={
-                [
-                  "fill",
-                  "fillRule",
-                ]
-              }
-            />
-          </RNSVGGroup>
-        </RNSVGSvgView>
-      </View>
-    </View>
   </View>,
   <View
     accessibilityLabel="datepicker-wrapper"
@@ -4850,128 +4728,6 @@ exports[`DatePicker Calendar navigation should handle month navigation with year
       }
       testID="datepicker-touchable"
     />
-    <View
-      accessible={false}
-      style={
-        [
-          {},
-          {
-            "alignItems": "center",
-            "bottom": 0,
-            "flexDirection": "row",
-            "position": "absolute",
-            "right": 0,
-            "top": 0,
-          },
-        ]
-      }
-    >
-      <View
-        accessible={false}
-        style={
-          [
-            {},
-            {
-              "alignItems": "center",
-              "justifyContent": "center",
-              "marginRight": 16,
-            },
-          ]
-        }
-      >
-        <RNSVGSvgView
-          accessibilityLabel="icon"
-          align="xMidYMid"
-          bbHeight={14}
-          bbWidth={14}
-          fill="#95A1B5"
-          focusable={false}
-          height={14}
-          meetOrSlice={0}
-          minX={0}
-          minY={0}
-          style={
-            [
-              {
-                "backgroundColor": "transparent",
-                "borderWidth": 0,
-              },
-              {
-                "flex": 0,
-                "height": 14,
-                "width": 14,
-              },
-            ]
-          }
-          testID="icon"
-          title="calendar"
-          vbHeight={24}
-          vbWidth={24}
-          width={14}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <RNSVGGroup
-            fill={
-              {
-                "payload": 4287996341,
-                "type": 0,
-              }
-            }
-            propList={
-              [
-                "fill",
-              ]
-            }
-          >
-            <RNSVGPath
-              d="M18 2v2M6 2v2"
-              fill={
-                {
-                  "payload": 4278190080,
-                  "type": 0,
-                }
-              }
-              propList={
-                [
-                  "stroke",
-                  "strokeWidth",
-                  "strokeLinecap",
-                  "strokeLinejoin",
-                  "strokeMiterlimit",
-                ]
-              }
-              stroke={
-                {
-                  "payload": 4287996341,
-                  "type": 0,
-                }
-              }
-              strokeLinecap={1}
-              strokeLinejoin={1}
-              strokeMiterlimit={10}
-              strokeWidth={3}
-            />
-            <RNSVGPath
-              clipRule={0}
-              d="M4 3a4 4 0 0 0-4 4v13a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4H4Zm0 2.864a1 1 0 0 0-1 1v3.772h18V6.864a1 1 0 0 0-1-1H4Z"
-              fill={
-                {
-                  "payload": 4287996341,
-                  "type": 0,
-                }
-              }
-              fillRule={0}
-              propList={
-                [
-                  "fill",
-                  "fillRule",
-                ]
-              }
-            />
-          </RNSVGGroup>
-        </RNSVGSvgView>
-      </View>
-    </View>
   </View>,
   <View
     accessibilityLabel="datepicker-wrapper"
@@ -9590,128 +9346,6 @@ exports[`DatePicker Calendar navigation should open month picker when month butt
       }
       testID="datepicker-touchable"
     />
-    <View
-      accessible={false}
-      style={
-        [
-          {},
-          {
-            "alignItems": "center",
-            "bottom": 0,
-            "flexDirection": "row",
-            "position": "absolute",
-            "right": 0,
-            "top": 0,
-          },
-        ]
-      }
-    >
-      <View
-        accessible={false}
-        style={
-          [
-            {},
-            {
-              "alignItems": "center",
-              "justifyContent": "center",
-              "marginRight": 16,
-            },
-          ]
-        }
-      >
-        <RNSVGSvgView
-          accessibilityLabel="icon"
-          align="xMidYMid"
-          bbHeight={14}
-          bbWidth={14}
-          fill="#95A1B5"
-          focusable={false}
-          height={14}
-          meetOrSlice={0}
-          minX={0}
-          minY={0}
-          style={
-            [
-              {
-                "backgroundColor": "transparent",
-                "borderWidth": 0,
-              },
-              {
-                "flex": 0,
-                "height": 14,
-                "width": 14,
-              },
-            ]
-          }
-          testID="icon"
-          title="calendar"
-          vbHeight={24}
-          vbWidth={24}
-          width={14}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <RNSVGGroup
-            fill={
-              {
-                "payload": 4287996341,
-                "type": 0,
-              }
-            }
-            propList={
-              [
-                "fill",
-              ]
-            }
-          >
-            <RNSVGPath
-              d="M18 2v2M6 2v2"
-              fill={
-                {
-                  "payload": 4278190080,
-                  "type": 0,
-                }
-              }
-              propList={
-                [
-                  "stroke",
-                  "strokeWidth",
-                  "strokeLinecap",
-                  "strokeLinejoin",
-                  "strokeMiterlimit",
-                ]
-              }
-              stroke={
-                {
-                  "payload": 4287996341,
-                  "type": 0,
-                }
-              }
-              strokeLinecap={1}
-              strokeLinejoin={1}
-              strokeMiterlimit={10}
-              strokeWidth={3}
-            />
-            <RNSVGPath
-              clipRule={0}
-              d="M4 3a4 4 0 0 0-4 4v13a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4H4Zm0 2.864a1 1 0 0 0-1 1v3.772h18V6.864a1 1 0 0 0-1-1H4Z"
-              fill={
-                {
-                  "payload": 4287996341,
-                  "type": 0,
-                }
-              }
-              fillRule={0}
-              propList={
-                [
-                  "fill",
-                  "fillRule",
-                ]
-              }
-            />
-          </RNSVGGroup>
-        </RNSVGSvgView>
-      </View>
-    </View>
   </View>,
   <View
     accessibilityLabel="datepicker-wrapper"
@@ -11374,128 +11008,6 @@ exports[`DatePicker Calendar navigation should open year picker when year button
       }
       testID="datepicker-touchable"
     />
-    <View
-      accessible={false}
-      style={
-        [
-          {},
-          {
-            "alignItems": "center",
-            "bottom": 0,
-            "flexDirection": "row",
-            "position": "absolute",
-            "right": 0,
-            "top": 0,
-          },
-        ]
-      }
-    >
-      <View
-        accessible={false}
-        style={
-          [
-            {},
-            {
-              "alignItems": "center",
-              "justifyContent": "center",
-              "marginRight": 16,
-            },
-          ]
-        }
-      >
-        <RNSVGSvgView
-          accessibilityLabel="icon"
-          align="xMidYMid"
-          bbHeight={14}
-          bbWidth={14}
-          fill="#95A1B5"
-          focusable={false}
-          height={14}
-          meetOrSlice={0}
-          minX={0}
-          minY={0}
-          style={
-            [
-              {
-                "backgroundColor": "transparent",
-                "borderWidth": 0,
-              },
-              {
-                "flex": 0,
-                "height": 14,
-                "width": 14,
-              },
-            ]
-          }
-          testID="icon"
-          title="calendar"
-          vbHeight={24}
-          vbWidth={24}
-          width={14}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <RNSVGGroup
-            fill={
-              {
-                "payload": 4287996341,
-                "type": 0,
-              }
-            }
-            propList={
-              [
-                "fill",
-              ]
-            }
-          >
-            <RNSVGPath
-              d="M18 2v2M6 2v2"
-              fill={
-                {
-                  "payload": 4278190080,
-                  "type": 0,
-                }
-              }
-              propList={
-                [
-                  "stroke",
-                  "strokeWidth",
-                  "strokeLinecap",
-                  "strokeLinejoin",
-                  "strokeMiterlimit",
-                ]
-              }
-              stroke={
-                {
-                  "payload": 4287996341,
-                  "type": 0,
-                }
-              }
-              strokeLinecap={1}
-              strokeLinejoin={1}
-              strokeMiterlimit={10}
-              strokeWidth={3}
-            />
-            <RNSVGPath
-              clipRule={0}
-              d="M4 3a4 4 0 0 0-4 4v13a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4H4Zm0 2.864a1 1 0 0 0-1 1v3.772h18V6.864a1 1 0 0 0-1-1H4Z"
-              fill={
-                {
-                  "payload": 4287996341,
-                  "type": 0,
-                }
-              }
-              fillRule={0}
-              propList={
-                [
-                  "fill",
-                  "fillRule",
-                ]
-              }
-            />
-          </RNSVGGroup>
-        </RNSVGSvgView>
-      </View>
-    </View>
   </View>,
   <View
     accessibilityLabel="datepicker-wrapper"
@@ -13376,20 +12888,26 @@ exports[`DatePicker Clear Button should render DatePicker with clear button corr
     testID="datepicker-touchable"
   />
   <View
-    accessible={false}
+    accessibilityLabel="datepicker-right-icons"
+    accessible={true}
     style={
       [
         {},
-        {
-          "alignItems": "center",
-          "bottom": 0,
-          "flexDirection": "row",
-          "position": "absolute",
-          "right": 0,
-          "top": 0,
-        },
+        [
+          {
+            "alignItems": "center",
+            "flexDirection": "row",
+            "position": "absolute",
+          },
+          {
+            "height": 48,
+            "right": 16,
+            "top": 8,
+          },
+        ],
       ]
     }
+    testID="datepicker-right-icons"
   >
     <View
       accessibilityState={
@@ -13422,9 +12940,11 @@ exports[`DatePicker Clear Button should render DatePicker with clear button corr
       style={
         {
           "alignItems": "center",
+          "height": 32,
           "justifyContent": "center",
-          "marginRight": 8,
+          "marginRight": 4,
           "opacity": 1,
+          "width": 32,
         }
       }
       testID="datepicker-clear"
@@ -13432,11 +12952,11 @@ exports[`DatePicker Clear Button should render DatePicker with clear button corr
       <RNSVGSvgView
         accessibilityLabel="icon"
         align="xMidYMid"
-        bbHeight={14}
-        bbWidth={14}
+        bbHeight={16}
+        bbWidth={16}
         fill="#273142"
         focusable={false}
-        height={14}
+        height={16}
         meetOrSlice={0}
         minX={0}
         minY={0}
@@ -13448,8 +12968,8 @@ exports[`DatePicker Clear Button should render DatePicker with clear button corr
             },
             {
               "flex": 0,
-              "height": 14,
-              "width": 14,
+              "height": 16,
+              "width": 16,
             },
           ]
         }
@@ -13457,7 +12977,7 @@ exports[`DatePicker Clear Button should render DatePicker with clear button corr
         title="close"
         vbHeight={24}
         vbWidth={24}
-        width={14}
+        width={16}
         xmlns="http://www.w3.org/2000/svg"
       >
         <RNSVGGroup
@@ -13500,7 +13020,7 @@ exports[`DatePicker Clear Button should render DatePicker with clear button corr
           {
             "backgroundColor": "#AFBBCA",
             "height": 16,
-            "marginHorizontal": 8,
+            "marginRight": 8,
             "width": 1,
           },
         ]
@@ -13514,19 +13034,18 @@ exports[`DatePicker Clear Button should render DatePicker with clear button corr
           {
             "alignItems": "center",
             "justifyContent": "center",
-            "marginRight": 16,
           },
         ]
       }
     >
       <RNSVGSvgView
-        accessibilityLabel="icon"
+        accessibilityLabel="datepicker-calendar-icon"
         align="xMidYMid"
-        bbHeight={14}
-        bbWidth={14}
-        fill="#95A1B5"
+        bbHeight={16}
+        bbWidth={16}
+        fill="#6E7787"
         focusable={false}
-        height={14}
+        height={16}
         meetOrSlice={0}
         minX={0}
         minY={0}
@@ -13538,22 +13057,22 @@ exports[`DatePicker Clear Button should render DatePicker with clear button corr
             },
             {
               "flex": 0,
-              "height": 14,
-              "width": 14,
+              "height": 16,
+              "width": 16,
             },
           ]
         }
-        testID="icon"
+        testID="datepicker-calendar-icon"
         title="calendar"
         vbHeight={24}
         vbWidth={24}
-        width={14}
+        width={16}
         xmlns="http://www.w3.org/2000/svg"
       >
         <RNSVGGroup
           fill={
             {
-              "payload": 4287996341,
+              "payload": 4285429639,
               "type": 0,
             }
           }
@@ -13582,7 +13101,7 @@ exports[`DatePicker Clear Button should render DatePicker with clear button corr
             }
             stroke={
               {
-                "payload": 4287996341,
+                "payload": 4285429639,
                 "type": 0,
               }
             }
@@ -13596,7 +13115,7 @@ exports[`DatePicker Clear Button should render DatePicker with clear button corr
             d="M4 3a4 4 0 0 0-4 4v13a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4H4Zm0 2.864a1 1 0 0 0-1 1v3.772h18V6.864a1 1 0 0 0-1-1H4Z"
             fill={
               {
-                "payload": 4287996341,
+                "payload": 4285429639,
                 "type": 0,
               }
             }
@@ -13725,128 +13244,6 @@ exports[`DatePicker Context edge cases should handle month selection with year c
       }
       testID="datepicker-touchable"
     />
-    <View
-      accessible={false}
-      style={
-        [
-          {},
-          {
-            "alignItems": "center",
-            "bottom": 0,
-            "flexDirection": "row",
-            "position": "absolute",
-            "right": 0,
-            "top": 0,
-          },
-        ]
-      }
-    >
-      <View
-        accessible={false}
-        style={
-          [
-            {},
-            {
-              "alignItems": "center",
-              "justifyContent": "center",
-              "marginRight": 16,
-            },
-          ]
-        }
-      >
-        <RNSVGSvgView
-          accessibilityLabel="icon"
-          align="xMidYMid"
-          bbHeight={14}
-          bbWidth={14}
-          fill="#95A1B5"
-          focusable={false}
-          height={14}
-          meetOrSlice={0}
-          minX={0}
-          minY={0}
-          style={
-            [
-              {
-                "backgroundColor": "transparent",
-                "borderWidth": 0,
-              },
-              {
-                "flex": 0,
-                "height": 14,
-                "width": 14,
-              },
-            ]
-          }
-          testID="icon"
-          title="calendar"
-          vbHeight={24}
-          vbWidth={24}
-          width={14}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <RNSVGGroup
-            fill={
-              {
-                "payload": 4287996341,
-                "type": 0,
-              }
-            }
-            propList={
-              [
-                "fill",
-              ]
-            }
-          >
-            <RNSVGPath
-              d="M18 2v2M6 2v2"
-              fill={
-                {
-                  "payload": 4278190080,
-                  "type": 0,
-                }
-              }
-              propList={
-                [
-                  "stroke",
-                  "strokeWidth",
-                  "strokeLinecap",
-                  "strokeLinejoin",
-                  "strokeMiterlimit",
-                ]
-              }
-              stroke={
-                {
-                  "payload": 4287996341,
-                  "type": 0,
-                }
-              }
-              strokeLinecap={1}
-              strokeLinejoin={1}
-              strokeMiterlimit={10}
-              strokeWidth={3}
-            />
-            <RNSVGPath
-              clipRule={0}
-              d="M4 3a4 4 0 0 0-4 4v13a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4H4Zm0 2.864a1 1 0 0 0-1 1v3.772h18V6.864a1 1 0 0 0-1-1H4Z"
-              fill={
-                {
-                  "payload": 4287996341,
-                  "type": 0,
-                }
-              }
-              fillRule={0}
-              propList={
-                [
-                  "fill",
-                  "fillRule",
-                ]
-              }
-            />
-          </RNSVGGroup>
-        </RNSVGSvgView>
-      </View>
-    </View>
   </View>,
   <View
     accessibilityLabel="datepicker-wrapper"
@@ -15509,128 +14906,6 @@ exports[`DatePicker Context edge cases should handle month selection with year c
       }
       testID="datepicker-touchable"
     />
-    <View
-      accessible={false}
-      style={
-        [
-          {},
-          {
-            "alignItems": "center",
-            "bottom": 0,
-            "flexDirection": "row",
-            "position": "absolute",
-            "right": 0,
-            "top": 0,
-          },
-        ]
-      }
-    >
-      <View
-        accessible={false}
-        style={
-          [
-            {},
-            {
-              "alignItems": "center",
-              "justifyContent": "center",
-              "marginRight": 16,
-            },
-          ]
-        }
-      >
-        <RNSVGSvgView
-          accessibilityLabel="icon"
-          align="xMidYMid"
-          bbHeight={14}
-          bbWidth={14}
-          fill="#95A1B5"
-          focusable={false}
-          height={14}
-          meetOrSlice={0}
-          minX={0}
-          minY={0}
-          style={
-            [
-              {
-                "backgroundColor": "transparent",
-                "borderWidth": 0,
-              },
-              {
-                "flex": 0,
-                "height": 14,
-                "width": 14,
-              },
-            ]
-          }
-          testID="icon"
-          title="calendar"
-          vbHeight={24}
-          vbWidth={24}
-          width={14}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <RNSVGGroup
-            fill={
-              {
-                "payload": 4287996341,
-                "type": 0,
-              }
-            }
-            propList={
-              [
-                "fill",
-              ]
-            }
-          >
-            <RNSVGPath
-              d="M18 2v2M6 2v2"
-              fill={
-                {
-                  "payload": 4278190080,
-                  "type": 0,
-                }
-              }
-              propList={
-                [
-                  "stroke",
-                  "strokeWidth",
-                  "strokeLinecap",
-                  "strokeLinejoin",
-                  "strokeMiterlimit",
-                ]
-              }
-              stroke={
-                {
-                  "payload": 4287996341,
-                  "type": 0,
-                }
-              }
-              strokeLinecap={1}
-              strokeLinejoin={1}
-              strokeMiterlimit={10}
-              strokeWidth={3}
-            />
-            <RNSVGPath
-              clipRule={0}
-              d="M4 3a4 4 0 0 0-4 4v13a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4H4Zm0 2.864a1 1 0 0 0-1 1v3.772h18V6.864a1 1 0 0 0-1-1H4Z"
-              fill={
-                {
-                  "payload": 4287996341,
-                  "type": 0,
-                }
-              }
-              fillRule={0}
-              propList={
-                [
-                  "fill",
-                  "fillRule",
-                ]
-              }
-            />
-          </RNSVGGroup>
-        </RNSVGSvgView>
-      </View>
-    </View>
   </View>,
   <View
     accessibilityLabel="datepicker-wrapper"
@@ -20249,128 +19524,6 @@ exports[`DatePicker MonthPicker specific tests should handle month selection wit
       }
       testID="datepicker-touchable"
     />
-    <View
-      accessible={false}
-      style={
-        [
-          {},
-          {
-            "alignItems": "center",
-            "bottom": 0,
-            "flexDirection": "row",
-            "position": "absolute",
-            "right": 0,
-            "top": 0,
-          },
-        ]
-      }
-    >
-      <View
-        accessible={false}
-        style={
-          [
-            {},
-            {
-              "alignItems": "center",
-              "justifyContent": "center",
-              "marginRight": 16,
-            },
-          ]
-        }
-      >
-        <RNSVGSvgView
-          accessibilityLabel="icon"
-          align="xMidYMid"
-          bbHeight={14}
-          bbWidth={14}
-          fill="#95A1B5"
-          focusable={false}
-          height={14}
-          meetOrSlice={0}
-          minX={0}
-          minY={0}
-          style={
-            [
-              {
-                "backgroundColor": "transparent",
-                "borderWidth": 0,
-              },
-              {
-                "flex": 0,
-                "height": 14,
-                "width": 14,
-              },
-            ]
-          }
-          testID="icon"
-          title="calendar"
-          vbHeight={24}
-          vbWidth={24}
-          width={14}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <RNSVGGroup
-            fill={
-              {
-                "payload": 4287996341,
-                "type": 0,
-              }
-            }
-            propList={
-              [
-                "fill",
-              ]
-            }
-          >
-            <RNSVGPath
-              d="M18 2v2M6 2v2"
-              fill={
-                {
-                  "payload": 4278190080,
-                  "type": 0,
-                }
-              }
-              propList={
-                [
-                  "stroke",
-                  "strokeWidth",
-                  "strokeLinecap",
-                  "strokeLinejoin",
-                  "strokeMiterlimit",
-                ]
-              }
-              stroke={
-                {
-                  "payload": 4287996341,
-                  "type": 0,
-                }
-              }
-              strokeLinecap={1}
-              strokeLinejoin={1}
-              strokeMiterlimit={10}
-              strokeWidth={3}
-            />
-            <RNSVGPath
-              clipRule={0}
-              d="M4 3a4 4 0 0 0-4 4v13a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4H4Zm0 2.864a1 1 0 0 0-1 1v3.772h18V6.864a1 1 0 0 0-1-1H4Z"
-              fill={
-                {
-                  "payload": 4287996341,
-                  "type": 0,
-                }
-              }
-              fillRule={0}
-              propList={
-                [
-                  "fill",
-                  "fillRule",
-                ]
-              }
-            />
-          </RNSVGGroup>
-        </RNSVGSvgView>
-      </View>
-    </View>
   </View>,
   <View
     accessibilityLabel="datepicker-wrapper"
@@ -22033,128 +21186,6 @@ exports[`DatePicker MonthPicker specific tests should handle month selection wit
       }
       testID="datepicker-touchable"
     />
-    <View
-      accessible={false}
-      style={
-        [
-          {},
-          {
-            "alignItems": "center",
-            "bottom": 0,
-            "flexDirection": "row",
-            "position": "absolute",
-            "right": 0,
-            "top": 0,
-          },
-        ]
-      }
-    >
-      <View
-        accessible={false}
-        style={
-          [
-            {},
-            {
-              "alignItems": "center",
-              "justifyContent": "center",
-              "marginRight": 16,
-            },
-          ]
-        }
-      >
-        <RNSVGSvgView
-          accessibilityLabel="icon"
-          align="xMidYMid"
-          bbHeight={14}
-          bbWidth={14}
-          fill="#95A1B5"
-          focusable={false}
-          height={14}
-          meetOrSlice={0}
-          minX={0}
-          minY={0}
-          style={
-            [
-              {
-                "backgroundColor": "transparent",
-                "borderWidth": 0,
-              },
-              {
-                "flex": 0,
-                "height": 14,
-                "width": 14,
-              },
-            ]
-          }
-          testID="icon"
-          title="calendar"
-          vbHeight={24}
-          vbWidth={24}
-          width={14}
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <RNSVGGroup
-            fill={
-              {
-                "payload": 4287996341,
-                "type": 0,
-              }
-            }
-            propList={
-              [
-                "fill",
-              ]
-            }
-          >
-            <RNSVGPath
-              d="M18 2v2M6 2v2"
-              fill={
-                {
-                  "payload": 4278190080,
-                  "type": 0,
-                }
-              }
-              propList={
-                [
-                  "stroke",
-                  "strokeWidth",
-                  "strokeLinecap",
-                  "strokeLinejoin",
-                  "strokeMiterlimit",
-                ]
-              }
-              stroke={
-                {
-                  "payload": 4287996341,
-                  "type": 0,
-                }
-              }
-              strokeLinecap={1}
-              strokeLinejoin={1}
-              strokeMiterlimit={10}
-              strokeWidth={3}
-            />
-            <RNSVGPath
-              clipRule={0}
-              d="M4 3a4 4 0 0 0-4 4v13a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4H4Zm0 2.864a1 1 0 0 0-1 1v3.772h18V6.864a1 1 0 0 0-1-1H4Z"
-              fill={
-                {
-                  "payload": 4287996341,
-                  "type": 0,
-                }
-              }
-              fillRule={0}
-              propList={
-                [
-                  "fill",
-                  "fillRule",
-                ]
-              }
-            />
-          </RNSVGGroup>
-        </RNSVGSvgView>
-      </View>
-    </View>
   </View>,
   <View
     accessibilityLabel="datepicker-wrapper"

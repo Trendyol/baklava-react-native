@@ -568,12 +568,18 @@ const theme = createTheme({
     defaults: {},
     small: {
       height: 32,
+      fontSize: 14,
+      lineHeight: 16,
     },
     medium: {
       height: 40,
+      fontSize: 14,
+      lineHeight: 16,
     },
     large: {
       height: 48,
+      fontSize: 16,
+      lineHeight: 20,
     },
   },
   alertVariants: {
