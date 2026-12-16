@@ -318,10 +318,7 @@ const ListItem = ({
 
   const oppositeColumn =
     oppositeContent != null ? (
-      <Box
-        gap="2xs"
-        alignItems="flex-end"
-        testID={`${testID}-opposite`}>
+      <Box gap="2xs" alignItems="flex-end" testID={`${testID}-opposite`}>
         {oppositeContent}
       </Box>
     ) : null;
@@ -425,9 +422,7 @@ const ListItem = ({
         gap={gap}
         testID={`${testID}-row`}>
         {leading != null ? (
-          <Box
-            testID={`${testID}-leading`}
-            alignSelf={leadingAlign}>
+          <Box testID={`${testID}-leading`} alignSelf={leadingAlign}>
             {leading}
           </Box>
         ) : null}

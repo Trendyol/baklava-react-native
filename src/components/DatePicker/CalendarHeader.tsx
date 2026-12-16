@@ -3,7 +3,7 @@ import { StyleSheet, TouchableOpacity, I18nManager } from 'react-native';
 import Box from '../Box/Box';
 import Text from '../Text/Text';
 import Icon from '../Icon/Icon';
-import { ShowPickerType } from './constants';
+import { ShowPickerType, ShowPickerTypeValue } from './constants';
 import { DatePickerContextType } from './DatePickerContext';
 
 interface CalendarHeaderProps {
@@ -56,7 +56,7 @@ const CalendarHeader = React.memo<CalendarHeaderProps>(({ context }) => {
   } = context;
 
   const handlePickerPress = useCallback(
-    (pickerType: ShowPickerType) => {
+    (pickerType: ShowPickerTypeValue) => {
       setShowPickerType(
         showPickerType === pickerType ? ShowPickerType.NONE : pickerType,
       );
