@@ -2,11 +2,14 @@ export const YEAR_RANGE_STEP = 10;
 export const DEFAULT_MIN_YEAR = new Date().getFullYear() - 100;
 export const DEFAULT_MAX_YEAR = new Date().getFullYear() + 100;
 
-export enum ShowPickerType {
-  MONTH,
-  YEAR,
-  NONE,
-}
+export const ShowPickerType = {
+  MONTH: 0,
+  YEAR: 1,
+  NONE: 2,
+} as const;
+
+export type ShowPickerTypeValue =
+  (typeof ShowPickerType)[keyof typeof ShowPickerType];
 export const DEFAULT_NAME_OF_WEEKDAYS = [
   'Mon',
   'Tue',

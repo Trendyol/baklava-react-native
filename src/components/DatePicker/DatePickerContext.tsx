@@ -21,6 +21,7 @@ import {
   DEFAULT_NAME_OF_MONTHS,
   DEFAULT_NAME_OF_WEEKDAYS,
   ShowPickerType,
+  ShowPickerTypeValue,
   DEFAULT_MIN_YEAR,
   DEFAULT_MAX_YEAR,
 } from './constants';
@@ -41,8 +42,8 @@ export interface DatePickerContextType {
   handleClose: () => void;
   onSelectDate: (date: Day) => void;
   visible: boolean;
-  showPickerType: ShowPickerType;
-  setShowPickerType: (type: ShowPickerType) => void;
+  showPickerType: ShowPickerTypeValue;
+  setShowPickerType: (type: ShowPickerTypeValue) => void;
   calendarData: any;
   setCalendarData: (data: any) => void;
   yearRange: DatePickerYearRange;
@@ -112,7 +113,7 @@ export const DatePickerProvider = ({
   );
 
   const [visible, setVisible] = useState(false);
-  const [showPickerType, setShowPickerType] = useState<ShowPickerType>(
+  const [showPickerType, setShowPickerType] = useState<ShowPickerTypeValue>(
     ShowPickerType.NONE,
   );
   const [calendarData, setCalendarData] = useState(

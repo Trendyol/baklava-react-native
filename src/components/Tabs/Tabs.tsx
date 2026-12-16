@@ -214,13 +214,7 @@ const Content = ({ value, ...rest }: ContentProps) => {
   }
 
   return context.value === value ? (
-    <Box
-      testID="tabsContentBox"
-      padding="m"
-      gap="m"
-      width="100%"
-      {...rest}
-    />
+    <Box testID="tabsContentBox" padding="m" gap="m" width="100%" {...rest} />
   ) : null;
 };
 
