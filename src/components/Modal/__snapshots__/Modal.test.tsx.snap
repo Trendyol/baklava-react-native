@@ -40,7 +40,7 @@ exports[`Modal should render Modal when visible true with children 1`] = `
     testID="modal-overlay"
   />
   <View
-    accessible={true}
+    accessible={false}
     style={
       [
         {
@@ -281,7 +281,7 @@ exports[`Modal should render Modal without header 1`] = `
     testID="modal-overlay"
   />
   <View
-    accessible={true}
+    accessible={false}
     style={
       [
         {
