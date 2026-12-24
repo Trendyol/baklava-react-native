@@ -24,7 +24,7 @@ const Modal = ({
   secondActionButtonProps,
   justifyContent = 'center',
   testID,
-  accessible = true,
+  accessible,
   children,
   titleLineNumber = 2,
   ...etc
